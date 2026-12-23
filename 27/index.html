@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Winter Table · 12월 27일 초대장</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Winter Table · 12월 27일 초대장" />
+  <meta property="og:description" content="12월 27일 · 따뜻한 겨울모임 메뉴판 초대장을 펼쳐보세요." />
+  <meta property="og:image" content="og-cover.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" />
+  <style>@font-face {
+  font-family: "CuteHandwritingLocal";
+  src: url("file:///C:/Windows/Fonts/segoescb.ttf") format("truetype"),
+       url("file:///C:/Windows/Fonts/segoesc.ttf") format("truetype");
+  font-weight: 400 700;
+}
+@font-face {
+  font-family: "SoftMyeongjoLocal";
+  src: url("file:///C:/Windows/Fonts/NotoSerifKR-VF.ttf") format("truetype");
+  font-weight: 300 700;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, #F6EFE3 0%, #EFE7DA 62%, #E3D6C2 100%);
+  font-family: "Noto Serif KR", "SoftMyeongjoLocal", "Batang", serif;
+  color: #4A3426;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.viewport {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 720x1040 원본 비율 유지 스케일링 스테이지 */
+.stage-scaler {
+  width: 720px;
+  height: 1040px;
+  transform-origin: center center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* 3D 책장 무대 */
+.book-scene {
+  width: 668px;
+  height: 988px;
+  position: relative;
+  perspective: 2400px;
+  cursor: pointer;
+}
+
+/* 뒤쪽 겹쳐진 종이 두께감 */
+.paper-stack {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background: #F4EDE0;
+  box-shadow:
+    5px 6px 0 -1px #EFE7D8,
+    6px 7px 0 0 rgba(180, 152, 104, 0.45),
+    10px 12px 0 -2px #EAE0CE,
+    11px 13px 0 0 rgba(168, 138, 92, 0.35),
+    0 22px 46px rgba(84, 56, 33, 0.20);
+  pointer-events: none;
+}
+
+/* 공통 카드 표면 */
+.card-surface {
+  position: relative;
+  width: 668px;
+  height: 988px;
+  background: linear-gradient(180deg, #FDFBF6 0%, #FCF9F2 55%, #F8F2E4 100%);
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.paper-texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+  mix-blend-mode: multiply;
+}
+
+.classic-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.snowflake-backdrop {
+  position: absolute;
+  inset: 22px;
+  width: calc(100% - 44px);
+  height: calc(100% - 44px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 모서리 보태니컬 장식 */
+.botanical {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.92;
+}
+.botanical svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.botanical-tl { top: 8px; left: 8px; }
+.botanical-tr { top: 8px; right: 8px; transform: scaleX(-1); opacity: 0.72; width: 74px; height: 74px; }
+.botanical-bl { bottom: 8px; left: 8px; transform: scaleY(-1); opacity: 0.72; width: 74px; height: 74px; }
+.botanical-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+/* 안쪽 페이지(메뉴판) 레이어 */
+.inside-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 26px;
+}
+
+.inside-surface {
+  padding: 40px 52px 38px;
+}
+
+.inside-spine-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 34px;
+  background: linear-gradient(
+    90deg,
+    rgba(92, 62, 38, 0.16) 0%,
+    rgba(92, 62, 38, 0.06) 38%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* 표지가 넘어갈 때 안쪽 페이지 위로 드리워지는 동적 그림자 */
+.flip-cast-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  background: linear-gradient(90deg, rgba(66, 42, 24, 0.36) 0%, rgba(66, 42, 24, 0.12) 45%, transparent 100%);
+  opacity: 0.45;
+  transition: opacity 1.05s cubic-bezier(0.28, 0.84, 0.42, 1);
+  pointer-events: none;
+  z-index: 7;
+}
+
+.book-scene.is-open .flip-cast-shadow {
+  opacity: 0;
+}
+
+/* 3D 회전하는 표지 리프 */
+.cover-leaf {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 1.1s cubic-bezier(0.26, 0.82, 0.36, 1);
+  will-change: transform;
+}
+
+.book-scene.is-dragging .cover-leaf {
+  transition: none;
+}
+
+.book-scene.is-open .cover-leaf {
+  transform: rotateY(-172deg);
+}
+
+.cover-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 26px;
+}
+
+.cover-front {
+  box-shadow: 0 12px 30px rgba(74, 48, 28, 0.14);
+}
+
+.cover-back {
+  transform: rotateY(180deg);
+}
+
+.cover-back-surface {
+  background: linear-gradient(135deg, #F5EFE2 0%, #EFE6D4 100%);
+  justify-content: center;
+  box-shadow: inset -18px 0 32px rgba(96, 68, 43, 0.14);
+}
+
+.cover-back-emblem {
+  font-size: 34px;
+  color: #C5A052;
+  opacity: 0.45;
+}
+
+/* 표지 앞면 구성 */
+.cover-surface {
+  padding: 64px 56px 56px;
+  justify-content: center;
+  background: linear-gradient(175deg, #FEFDF9 0%, #FBF6EC 58%, #F6EEE0 100%);
+}
+
+.spine-crease {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 24px;
+  background: linear-gradient(
+    90deg,
+    rgba(110, 78, 48, 0.14) 0%,
+    rgba(255, 255, 255, 0.45) 42%,
+    rgba(110, 78, 48, 0.08) 65%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.cover-eyebrow {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 4.5px;
+  color: #C5A052;
+  margin-bottom: 8px;
+}
+
+.cover-date {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 3.2px;
+  color: #856B5B;
+  margin-bottom: 26px;
+}
+
+.cover-wreath-box {
+  position: relative;
+  width: 188px;
+  height: 188px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 26px;
+}
+
+.cover-tree-center {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(1.38);
+}
+
+.cover-title {
+  font-family: "Dancing Script", "CuteHandwritingLocal", "Segoe Script", cursive;
+  font-size: 52px;
+  font-weight: 700;
+  color: #7B1E32;
+  line-height: 1.18;
+  margin-bottom: 12px;
+}
+
+.cover-subtitle {
+  font-size: 17.5px;
+  font-weight: 500;
+  color: #856B5B;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.wax-seal-wrap {
+  margin-top: 24px;
+  margin-bottom: 18px;
+  animation: sealPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+.cover-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: #7B1E32;
+  letter-spacing: 1.2px;
+  opacity: 0.85;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 160, 82, 0.45);
+  background: rgba(252, 249, 242, 0.78);
+}
+
+.hint-arrow {
+  display: inline-block;
+  animation: arrowNudge 1.6s ease-in-out infinite;
+}
+
+@keyframes arrowNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+/* 오른쪽 아래 미세한 페이지 말림 힌트 */
+.page-curl-hint {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(
+    315deg,
+    #E4D5BC 0%,
+    #F1E6D2 44%,
+    #FCF8EE 52%,
+    rgba(252, 248, 238, 0) 56%
+  );
+  border-top-left-radius: 12px;
+  box-shadow: -2px -2px 8px rgba(90, 62, 38, 0.12);
+  pointer-events: none;
+  z-index: 4;
+  animation: curlBreath 3.2s ease-in-out infinite;
+}
+
+@keyframes curlBreath {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+/* 안쪽 메뉴판 헤더·본문·푸터 (기존 검증된 레이아웃 유지) */
+.card-header,
+.card-body,
+.special-badge,
+.card-footer {
+  position: relative;
+  z-index: 3;
+}
+
+.card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.tree-wrap {
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: center;
+}
+
+.menu-title {
+  font-family: "Dancing Script", "CuteHandwritingLocal", "Segoe Script", cursive;
+  font-size: 48px;
+  font-weight: 700;
+  color: #7B1E32;
+  line-height: 1.15;
+  letter-spacing: 0.4px;
+  margin-bottom: 8px;
+}
+
+.menu-subtitle {
+  font-size: 16.5px;
+  font-weight: 500;
+  color: #856B5B;
+  letter-spacing: 0.9px;
+  margin-bottom: 16px;
+}
+
+.dot-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-bottom: 10px;
+}
+
+.dot-divider .dot {
+  width: 7.5px;
+  height: 7.5px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 1px 2px rgba(74, 52, 38, 0.14);
+}
+
+.dot-divider .dot:nth-child(3) {
+  width: 9px;
+  height: 9px;
+}
+
+.card-body {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-section {
+  width: 100%;
+  max-width: 450px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 13px;
+}
+
+.section-line {
+  height: 1px;
+  flex: 1;
+  max-width: 115px;
+  background: linear-gradient(90deg, transparent, #DFC380, transparent);
+}
+
+.section-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #7B1E32;
+  letter-spacing: 3.4px;
+}
+
+.menu-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+}
+
+.item-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.item-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.item-name {
+  font-weight: 600;
+  color: #4A3426;
+  letter-spacing: 0.4px;
+}
+
+.item-desc {
+  color: #856B5B;
+  font-weight: 400;
+  letter-spacing: 0.6px;
+}
+
+/* 25일 여유로운 모드 */
+.card-spacious .card-body {
+  justify-content: center;
+  padding-top: 8px;
+  padding-bottom: 12px;
+}
+
+.card-spacious .menu-list {
+  width: 345px;
+  gap: 38px;
+}
+
+.card-spacious .menu-item {
+  padding: 4px 0;
+  gap: 26px;
+}
+
+.card-spacious .item-icon {
+  width: 74px;
+  height: 74px;
+}
+
+.card-spacious .item-name {
+  font-size: 25px;
+  line-height: 1.35;
+}
+
+.card-spacious .item-desc {
+  font-size: 15.5px;
+  margin-top: 4px;
+}
+
+/* 27일 알찬 모드 */
+.card-compact .card-body {
+  justify-content: center;
+  gap: 22px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.card-compact .menu-list {
+  width: 315px;
+  gap: 12px;
+}
+
+.card-compact .menu-item {
+  padding: 2px 0;
+  gap: 20px;
+}
+
+.card-compact .item-icon {
+  width: 53px;
+  height: 53px;
+}
+
+.card-compact .item-name {
+  font-size: 20.5px;
+  line-height: 1.28;
+}
+
+.card-compact .item-desc {
+  font-size: 13.5px;
+  margin-top: 2px;
+}
+
+/* 25일 스페셜 배지 */
+.special-badge {
+  margin-top: 6px;
+  margin-bottom: 20px;
+  padding: 13px 26px;
+  background: linear-gradient(135deg, #7B1E32 0%, #631626 100%);
+  border: 2px solid #C5A052;
+  outline: 1px solid rgba(223, 195, 128, 0.55);
+  outline-offset: -5px;
+  border-radius: 999px;
+  color: #FCF6E8;
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-align: center;
+  box-shadow: 0 5px 14px rgba(123, 30, 50, 0.22);
+  white-space: nowrap;
+}
+
+/* 하단 감사 문구 */
+.card-footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.footer-divider {
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C5A052, transparent);
+  margin-bottom: 12px;
+}
+
+.footer-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #856B5B;
+  letter-spacing: 1.4px;
+}
+
+/* 하단 플로팅 다시보기 버튼 (펼친 상태에서만 표시) */
+.floating-action {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 30;
+  border: 1px solid rgba(197, 160, 82, 0.65);
+  background: rgba(252, 249, 242, 0.92);
+  color: #7B1E32;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(74, 52, 38, 0.14);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+body.is-opened .floating-action {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+body.is-capture .floating-action {
+  display: none;
+}</style>
+</head>
+<body>
+  <div class="viewport">
+    <div class="stage-scaler" id="stageScaler">
+      <div class="book-scene" id="bookScene" role="button" tabindex="0"
+           aria-label="초대장 책장 넘기기" aria-expanded="false">
+        <div class="paper-stack" aria-hidden="true"></div>
+
+        <div class="inside-layer">
+          <main class="card-surface inside-surface card-compact">
+  <svg class="paper-texture" viewBox="0 0 720 1040" preserveAspectRatio="none"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <filter id="cottonPaper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4"
+                    stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise">
+        <feFuncA type="linear" slope="0.065"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="720" height="1040" filter="url(#cottonPaper)"/>
+</svg>
+  <svg class="classic-frame" viewBox="0 0 668 988" preserveAspectRatio="none"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- 바깥 골드 노치 프레임 -->
+  <path d="M 38 14 L 630 14 A 24 24 0 0 0 654 38 L 654 950 A 24 24 0 0 0 630 974 L 38 974 A 24 24 0 0 0 14 950 L 14 38 A 24 24 0 0 0 38 14 Z"
+        fill="none" stroke="#C5A052" stroke-width="2.2"/>
+  <!-- 안쪽 샴페인 골드 노치 프레임 -->
+  <path d="M 43 22 L 625 22 A 21 21 0 0 0 646 43 L 646 945 A 21 21 0 0 0 625 966 L 43 966 A 21 21 0 0 0 22 945 L 22 43 A 21 21 0 0 0 43 22 Z"
+        fill="none" stroke="#DFC380" stroke-width="1.15"/>
+  <!-- 네 귀퉁이 작은 골드 다이아몬드 장식 -->
+  <g fill="#C5A052">
+    <path d="M 27 21 L 29.5 27 L 27 33 L 24.5 27 Z"/>
+    <path d="M 641 21 L 643.5 27 L 641 33 L 638.5 27 Z"/>
+    <path d="M 27 955 L 29.5 961 L 27 967 L 24.5 961 Z"/>
+    <path d="M 641 955 L 643.5 961 L 641 967 L 638.5 961 Z"/>
+  </g>
+</svg>
+  <svg class="snowflake-backdrop" viewBox="0 0 624 944" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+  <defs>
+    <!-- 정교한 6각 눈꽃송이 -->
+    <g id="flakeOrnate" stroke="#C9A557" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g stroke-width="1.5">
+        <line x1="0" y1="-22" x2="0" y2="22"/>
+        <line x1="-19.05" y1="-11" x2="19.05" y2="11"/>
+        <line x1="-19.05" y1="11" x2="19.05" y2="-11"/>
+      </g>
+      <g stroke-width="1.25">
+        <path d="M-4.5,-15 L0,-11 L4.5,-15 M-3.5,-9 L0,-6 L3.5,-9"/>
+        <path d="M-4.5,-15 L0,-11 L4.5,-15 M-3.5,-9 L0,-6 L3.5,-9" transform="rotate(60)"/>
+        <path d="M-4.5,-15 L0,-11 L4.5,-15 M-3.5,-9 L0,-6 L3.5,-9" transform="rotate(120)"/>
+        <path d="M-4.5,-15 L0,-11 L4.5,-15 M-3.5,-9 L0,-6 L3.5,-9" transform="rotate(180)"/>
+        <path d="M-4.5,-15 L0,-11 L4.5,-15 M-3.5,-9 L0,-6 L3.5,-9" transform="rotate(240)"/>
+        <path d="M-4.5,-15 L0,-11 L4.5,-15 M-3.5,-9 L0,-6 L3.5,-9" transform="rotate(300)"/>
+      </g>
+      <circle cx="0" cy="0" r="3" fill="#FCF9F2" stroke-width="1.3"/>
+      <circle cx="0" cy="-22" r="1.4" fill="#C9A557" stroke="none"/>
+      <circle cx="0" cy="22" r="1.4" fill="#C9A557" stroke="none"/>
+      <circle cx="19.05" cy="-11" r="1.4" fill="#C9A557" stroke="none"/>
+      <circle cx="-19.05" cy="11" r="1.4" fill="#C9A557" stroke="none"/>
+      <circle cx="19.05" cy="11" r="1.4" fill="#C9A557" stroke="none"/>
+      <circle cx="-19.05" cy="-11" r="1.4" fill="#C9A557" stroke="none"/>
+    </g>
+
+    <!-- 아기자기한 6각 눈꽃송이 -->
+    <g id="flakeDelicate" stroke="#CFAF69" stroke-linecap="round" fill="none">
+      <g stroke-width="1.35">
+        <line x1="0" y1="-15" x2="0" y2="15"/>
+        <line x1="-13" y1="-7.5" x2="13" y2="7.5"/>
+        <line x1="-13" y1="7.5" x2="13" y2="-7.5"/>
+      </g>
+      <g stroke-width="1.15">
+        <path d="M-3.2,-10.5 L0,-7.5 L3.2,-10.5"/>
+        <path d="M-3.2,-10.5 L0,-7.5 L3.2,-10.5" transform="rotate(60)"/>
+        <path d="M-3.2,-10.5 L0,-7.5 L3.2,-10.5" transform="rotate(120)"/>
+        <path d="M-3.2,-10.5 L0,-7.5 L3.2,-10.5" transform="rotate(180)"/>
+        <path d="M-3.2,-10.5 L0,-7.5 L3.2,-10.5" transform="rotate(240)"/>
+        <path d="M-3.2,-10.5 L0,-7.5 L3.2,-10.5" transform="rotate(300)"/>
+      </g>
+      <circle cx="0" cy="0" r="1.8" fill="#CFAF69" stroke="none"/>
+    </g>
+
+    <!-- 작은 반짝 눈별 -->
+    <g id="flakeStar" stroke="#D1B26E" stroke-linecap="round" fill="none" stroke-width="1.3">
+      <line x1="0" y1="-9" x2="0" y2="9"/>
+      <line x1="-9" y1="0" x2="9" y2="0"/>
+      <line x1="-5.5" y1="-5.5" x2="5.5" y2="5.5"/>
+      <line x1="-5.5" y1="5.5" x2="5.5" y2="-5.5"/>
+      <circle cx="0" cy="0" r="1.6" fill="#D1B26E" stroke="none"/>
+    </g>
+  </defs>
+
+  <!-- 상단 여백 눈꽃송이 -->
+  <use href="#flakeOrnate" transform="translate(62, 54) scale(1.04)" opacity="0.34"/>
+  <use href="#flakeDelicate" transform="translate(148, 36) scale(0.86)" opacity="0.32"/>
+  <use href="#flakeStar" transform="translate(216, 62) scale(0.88)" opacity="0.30"/>
+  <use href="#flakeOrnate" transform="translate(562, 56) scale(1.04)" opacity="0.34"/>
+  <use href="#flakeDelicate" transform="translate(476, 38) scale(0.88)" opacity="0.32"/>
+  <use href="#flakeStar" transform="translate(408, 64) scale(0.88)" opacity="0.30"/>
+  <use href="#flakeDelicate" transform="translate(96, 174) scale(0.95)" opacity="0.26"/>
+  <use href="#flakeDelicate" transform="translate(528, 176) scale(0.9)" opacity="0.26"/>
+
+  <!-- 좌우 가장자리 여백 눈꽃송이 -->
+  <use href="#flakeOrnate" transform="translate(58, 300) scale(1.05)" opacity="0.28"/>
+  <use href="#flakeStar" transform="translate(100, 418) scale(0.95)" opacity="0.30"/>
+  <use href="#flakeDelicate" transform="translate(54, 520) scale(1.15)" opacity="0.30"/>
+  <use href="#flakeOrnate" transform="translate(78, 650) scale(1.15)" opacity="0.28"/>
+  <use href="#flakeStar" transform="translate(52, 764) scale(0.95)" opacity="0.32"/>
+  <use href="#flakeDelicate" transform="translate(82, 870) scale(0.95)" opacity="0.30"/>
+
+  <use href="#flakeDelicate" transform="translate(566, 286) scale(1.1)" opacity="0.28"/>
+  <use href="#flakeStar" transform="translate(528, 398) scale(0.92)" opacity="0.30"/>
+  <use href="#flakeOrnate" transform="translate(568, 512) scale(1.18)" opacity="0.28"/>
+  <use href="#flakeDelicate" transform="translate(534, 648) scale(1.0)" opacity="0.28"/>
+  <use href="#flakeOrnate" transform="translate(562, 756) scale(1.02)" opacity="0.32"/>
+  <use href="#flakeStar" transform="translate(542, 872) scale(0.95)" opacity="0.30"/>
+
+  <!-- 은은하게 흩날리는 작은 눈송이 점들 -->
+  <g fill="#D4B572">
+    <circle cx="48" cy="136" r="2.2" opacity="0.34"/>
+    <circle cx="176" cy="116" r="1.9" opacity="0.28"/>
+    <circle cx="446" cy="118" r="2.0" opacity="0.28"/>
+    <circle cx="576" cy="142" r="2.3" opacity="0.34"/>
+    <circle cx="132" cy="236" r="2.1" opacity="0.26"/>
+    <circle cx="494" cy="232" r="2.1" opacity="0.26"/>
+    <circle cx="44" cy="390" r="2.4" opacity="0.30"/>
+    <circle cx="582" cy="378" r="2.2" opacity="0.30"/>
+    <circle cx="106" cy="586" r="1.9" opacity="0.26"/>
+    <circle cx="516" cy="582" r="2.0" opacity="0.26"/>
+    <circle cx="48" cy="722" r="2.1" opacity="0.30"/>
+    <circle cx="578" cy="702" r="2.3" opacity="0.30"/>
+    <circle cx="176" cy="868" r="2.0" opacity="0.30"/>
+    <circle cx="448" cy="870" r="2.0" opacity="0.30"/>
+    <circle cx="80" cy="884" r="2.4" opacity="0.32"/>
+    <circle cx="546" cy="882" r="2.4" opacity="0.32"/>
+  </g>
+</svg>
+  <div class="botanical botanical-tl"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- 부드러운 솔가지 줄기 -->
+  <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 작은 솔잎 결 -->
+  <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
+    <line x1="34" y1="15" x2="41" y2="8"/>
+    <line x1="48" y1="15" x2="55" y2="9"/>
+    <line x1="60" y1="14" x2="67" y2="9"/>
+    <line x1="44" y1="16" x2="49" y2="23"/>
+    <line x1="58" y1="14" x2="63" y2="21"/>
+    <line x1="15" y1="34" x2="8" y2="41"/>
+    <line x1="15" y1="48" x2="9" y2="55"/>
+    <line x1="14" y1="60" x2="9" y2="67"/>
+    <line x1="16" y1="44" x2="23" y2="49"/>
+    <line x1="14" y1="58" x2="21" y2="63"/>
+  </g>
+  <!-- 골드 장식 잔잎 -->
+  <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
+        fill="#DEC078" opacity="0.72"/>
+  <!-- 호랑가시나무(홀리) 잎 2장 -->
+  <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
+        fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
+  <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
+        fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
+  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
+  <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
+  <!-- 베리 하이라이트 -->
+  <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
+  <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
+  <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
+</svg></div><div class="botanical botanical-tr"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- 부드러운 솔가지 줄기 -->
+  <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 작은 솔잎 결 -->
+  <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
+    <line x1="34" y1="15" x2="41" y2="8"/>
+    <line x1="48" y1="15" x2="55" y2="9"/>
+    <line x1="60" y1="14" x2="67" y2="9"/>
+    <line x1="44" y1="16" x2="49" y2="23"/>
+    <line x1="58" y1="14" x2="63" y2="21"/>
+    <line x1="15" y1="34" x2="8" y2="41"/>
+    <line x1="15" y1="48" x2="9" y2="55"/>
+    <line x1="14" y1="60" x2="9" y2="67"/>
+    <line x1="16" y1="44" x2="23" y2="49"/>
+    <line x1="14" y1="58" x2="21" y2="63"/>
+  </g>
+  <!-- 골드 장식 잔잎 -->
+  <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
+        fill="#DEC078" opacity="0.72"/>
+  <!-- 호랑가시나무(홀리) 잎 2장 -->
+  <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
+        fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
+  <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
+        fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
+  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
+  <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
+  <!-- 베리 하이라이트 -->
+  <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
+  <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
+  <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
+</svg></div><div class="botanical botanical-bl"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- 부드러운 솔가지 줄기 -->
+  <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 작은 솔잎 결 -->
+  <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
+    <line x1="34" y1="15" x2="41" y2="8"/>
+    <line x1="48" y1="15" x2="55" y2="9"/>
+    <line x1="60" y1="14" x2="67" y2="9"/>
+    <line x1="44" y1="16" x2="49" y2="23"/>
+    <line x1="58" y1="14" x2="63" y2="21"/>
+    <line x1="15" y1="34" x2="8" y2="41"/>
+    <line x1="15" y1="48" x2="9" y2="55"/>
+    <line x1="14" y1="60" x2="9" y2="67"/>
+    <line x1="16" y1="44" x2="23" y2="49"/>
+    <line x1="14" y1="58" x2="21" y2="63"/>
+  </g>
+  <!-- 골드 장식 잔잎 -->
+  <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
+        fill="#DEC078" opacity="0.72"/>
+  <!-- 호랑가시나무(홀리) 잎 2장 -->
+  <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
+        fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
+  <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
+        fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
+  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
+  <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
+  <!-- 베리 하이라이트 -->
+  <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
+  <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
+  <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
+</svg></div><div class="botanical botanical-br"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- 부드러운 솔가지 줄기 -->
+  <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 작은 솔잎 결 -->
+  <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
+    <line x1="34" y1="15" x2="41" y2="8"/>
+    <line x1="48" y1="15" x2="55" y2="9"/>
+    <line x1="60" y1="14" x2="67" y2="9"/>
+    <line x1="44" y1="16" x2="49" y2="23"/>
+    <line x1="58" y1="14" x2="63" y2="21"/>
+    <line x1="15" y1="34" x2="8" y2="41"/>
+    <line x1="15" y1="48" x2="9" y2="55"/>
+    <line x1="14" y1="60" x2="9" y2="67"/>
+    <line x1="16" y1="44" x2="23" y2="49"/>
+    <line x1="14" y1="58" x2="21" y2="63"/>
+  </g>
+  <!-- 골드 장식 잔잎 -->
+  <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
+        fill="#DEC078" opacity="0.72"/>
+  <!-- 호랑가시나무(홀리) 잎 2장 -->
+  <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
+        fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
+  <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
+        fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
+  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
+  <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
+  <!-- 베리 하이라이트 -->
+  <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
+  <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
+  <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
+</svg></div>
+  <div class="inside-spine-shadow" aria-hidden="true"></div>
+
+  <header class="card-header">
+    <div class="tree-wrap"><svg viewBox="0 0 80 86" width="64" height="68" xmlns="http://www.w3.org/2000/svg"
+     aria-label="크리스마스트리 일러스트">
+  <defs>
+    <linearGradient id="treeGradTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5B8F65"/>
+      <stop offset="100%" stop-color="#44734E"/>
+    </linearGradient>
+    <linearGradient id="treeGradMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4C7F57"/>
+      <stop offset="100%" stop-color="#376442"/>
+    </linearGradient>
+    <linearGradient id="treeGradBot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3E6E49"/>
+      <stop offset="100%" stop-color="#2D5537"/>
+    </linearGradient>
+  </defs>
+  <!-- 바닥 그림자 -->
+  <ellipse cx="40" cy="80.5" rx="16" ry="3" fill="#EAE0CE"/>
+  <!-- 나무 줄기 -->
+  <rect x="35.5" y="69" width="9" height="11" rx="2.5"
+        fill="#8A5C40" stroke="#5A3A2B" stroke-width="1.6"/>
+  <!-- 3단 나뭇잎 -->
+  <path d="M40 43 L16 69 Q40 75 64 69 Z"
+        fill="url(#treeGradBot)" stroke="#35513A" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M40 31 L21 54 Q40 59 59 54 Z"
+        fill="url(#treeGradMid)" stroke="#35513A" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M40 20 L27 38 Q40 42 53 38 Z"
+        fill="url(#treeGradTop)" stroke="#35513A" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- 골드 가랜드 곡선 -->
+  <path d="M29 36 Q40 41 51 35" fill="none" stroke="#E4C16B" stroke-width="1.3"
+        stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+  <path d="M23 51 Q40 57 57 50" fill="none" stroke="#E4C16B" stroke-width="1.3"
+        stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+  <path d="M19 66 Q40 72 61 65" fill="none" stroke="#E4C16B" stroke-width="1.3"
+        stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+  <!-- 작은 오너먼트 장식 -->
+  <circle cx="35" cy="33" r="2.3" fill="#A6283B"/>
+  <circle cx="44" cy="35" r="2.1" fill="#E8C362"/>
+  <circle cx="31" cy="48" r="2.3" fill="#FFF7E6"/>
+  <circle cx="41" cy="46" r="2.5" fill="#A6283B"/>
+  <circle cx="50" cy="49" r="2.2" fill="#E8C362"/>
+  <circle cx="27" cy="63" r="2.4" fill="#E8C362"/>
+  <circle cx="38" cy="61" r="2.3" fill="#FFF7E6"/>
+  <circle cx="49" cy="63" r="2.5" fill="#A6283B"/>
+  <!-- 꼭대기 골드 별 -->
+  <path d="M40 4.5 L42.4 10 L48.2 10.5 L43.7 14.3 L45.1 20 L40 16.8 L34.9 20 L36.3 14.3 L31.8 10.5 L37.6 10 Z"
+        fill="#E5BC58" stroke="#A67E2A" stroke-width="1.3" stroke-linejoin="round"/>
+  <!-- 별 옆 작은 반짝이 -->
+  <circle cx="25" cy="14" r="1.2" fill="#D4B062"/>
+  <circle cx="55" cy="14" r="1.2" fill="#D4B062"/>
+</svg></div>
+    <h2 class="menu-title">Winter Table</h2>
+    <p class="menu-subtitle">12월 27일 · 따뜻한 겨울모임</p>
+    <div class="dot-divider" aria-hidden="true"><span class="dot" style="background-color: #8A2338;"></span><span class="dot" style="background-color: #4B7A57;"></span><span class="dot" style="background-color: #D4A84B;"></span><span class="dot" style="background-color: #C85D63;"></span><span class="dot" style="background-color: #7E9B76;"></span></div>
+  </header>
+
+  <div class="card-body">
+    <section class="menu-section"><div class="section-heading"><span class="section-line"></span><span class="section-title">MAIN</span><span class="section-line"></span></div><ul class="menu-list"><li class="menu-item"><div class="item-icon"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="그린샐러드">
+  <ellipse cx="32" cy="54.5" rx="16" ry="3.2" fill="#ECE2D2"/>
+  <!-- 싱그러운 샐러드 잎들 -->
+  <path d="M15 35 C11 26 17 17 26 21 C28 14 38 14 40 21 C49 18 54 27 49 35 Z"
+        fill="#5D9252" stroke="#3D6136" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M18 36 C16 28 22 23 29 26 C33 19 42 21 44 28 C48 27 50 32 47 36 Z"
+        fill="#7EB56B" stroke="#3D6136" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M23 36 C24 29 31 26 37 29 C41 28 45 32 43 36 Z"
+        fill="#98C980" stroke="#3D6136" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- 빨간 방울토마토 3알 -->
+  <circle cx="24" cy="29.5" r="4.2" fill="#D94B43" stroke="#5A3A2B" stroke-width="1.6"/>
+  <circle cx="22.6" cy="28" r="1.1" fill="#F8B4AE"/>
+  <circle cx="38.5" cy="27.5" r="4.2" fill="#D94B43" stroke="#5A3A2B" stroke-width="1.6"/>
+  <circle cx="37.1" cy="26" r="1.1" fill="#F8B4AE"/>
+  <circle cx="32" cy="33" r="3.8" fill="#E35B52" stroke="#5A3A2B" stroke-width="1.6"/>
+  <circle cx="30.8" cy="31.8" r="1" fill="#F8B4AE"/>
+  <!-- 크림색 샐러드 볼 -->
+  <path d="M13 35.5 L51 35.5 C50 48 42.5 53.5 32 53.5 C21.5 53.5 14 48 13 35.5 Z"
+        fill="#F4E9D6" stroke="#5A3A2B" stroke-width="1.9" stroke-linejoin="round"/>
+  <line x1="15.5" y1="40" x2="48.5" y2="40" stroke="#C8A252" stroke-width="1.6" stroke-linecap="round"/>
+</svg></div><div class="item-text"><div class="item-name">그린샐러드</div></div></li><li class="menu-item"><div class="item-icon"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="알배추구이">
+  <ellipse cx="32" cy="54.5" rx="20" ry="3.4" fill="#ECE2D2"/>
+  <!-- 길쭉한 알배추 바깥 노랑·연두 잎 (오른쪽 위로 펼쳐진 주름 잎) -->
+  <path d="M12 46 C10 41 13 33 21 25 C28 18 37 12 45 12 C49 12 52.5 15 53 19 C54 22.5 52 26 50.5 29 C49 32.5 46 36.5 40 42 C32 49 21 52 15 50 C13 49.2 12.5 47.8 12 46 Z"
+        fill="#E9DC8B" stroke="#5A3A2B" stroke-width="2" stroke-linejoin="round"/>
+  <!-- 위쪽 연두빛 알배추 잎 끝부분 -->
+  <path d="M31 19 C37 14 44 12.5 49 15 C52.5 17 53 21 50.5 26 C47.5 31 43 35.5 38 39 C38.5 33 36 25 31 19 Z"
+        fill="#C9DA82" stroke="#6E8447" stroke-width="1.3" stroke-linejoin="round"/>
+  <!-- 알배추 특유의 뽀얀 하얀 줄기/밑동 단면 -->
+  <path d="M13.5 45.5 C16 40 22 33 30 27 C34.5 23.8 39 22 41.5 23.5 C43.5 24.8 41.5 29.5 36.5 35 C30.5 41.5 22.5 48.2 16 48.8 C14 48.8 13 47.2 13.5 45.5 Z"
+        fill="#FFFDF6" stroke="#C5B994" stroke-width="1.4" stroke-linejoin="round"/>
+  <!-- 하얀 줄기에서 뻗은 배추 잎맥 결 -->
+  <path d="M17.5 44.5 C24 39 32 32 43 22" fill="none" stroke="#DFD5B4" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M23 36 C25 30 29 25 36 20" fill="none" stroke="#DFD5B4" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M28 40 C34 37.5 40 33.5 46 27.5" fill="none" stroke="#C9BE96" stroke-width="1.3" stroke-linecap="round"/>
+  <!-- 먹음직스럽게 구워진 갈색 그릴·캐러멜 자국 -->
+  <path d="M23 28 L31 37" stroke="#9B562A" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>
+  <path d="M31 22 L39 31" stroke="#85441E" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>
+  <path d="M19 36 L26 43.5" stroke="#9B562A" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+  <!-- 알배추 잎 끝 노릇하게 그을린 테두리 -->
+  <path d="M40 13.2 C46 12.2 51.5 14.8 52.5 19.5" fill="none" stroke="#8B4B24" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
+  <!-- 녹은 버터 & 작은 허브 포인트 -->
+  <rect x="33.5" y="33" width="6.5" height="5" rx="1.5" transform="rotate(-24 36.7 35.5)"
+        fill="#F6D574" stroke="#9A742B" stroke-width="1.2"/>
+  <circle cx="42.5" cy="29.5" r="1.4" fill="#4B7E45"/>
+  <circle cx="29" cy="41" r="1.3" fill="#4B7E45"/>
+</svg></div><div class="item-text"><div class="item-name">알배추구이</div></div></li><li class="menu-item"><div class="item-icon"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="양고기 &amp; 랍스터구이">
+  <ellipse cx="32" cy="55.5" rx="23" ry="3.6" fill="#ECE2D2"/>
+  <!-- 왼쪽: 양갈비(램찹) -->
+  <path d="M12.5 11.5 L20.5 29" stroke="#5A3A2B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M12.5 11.5 L20.5 29" stroke="#FAF3E6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="12" cy="11" r="2.8" fill="#FAF3E6" stroke="#5A3A2B" stroke-width="1.6"/>
+  <path d="M8.5 35.5 C8 27.5 15.5 24 23.5 27 C29.5 29.5 32 37.5 29 44.5 C26 50.5 17 51.5 11.5 47 C8.5 44.5 8.5 39.5 8.5 35.5 Z"
+        fill="#8E4A32" stroke="#5A3A2B" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M12.5 34.5 L23 41" stroke="#572919" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M15.8 30.5 L26 36.5" stroke="#572919" stroke-width="1.9" stroke-linecap="round"/>
+  <!-- 로즈마리 잎 -->
+  <path d="M24 23 C26.5 17.5 31 16.5 32 19.5 C30 22 26.5 23.5 24 23 Z"
+        fill="#568A4E" stroke="#3B5F35" stroke-width="1.3"/>
+  <!-- 오른쪽: 붉은 랍스터 테일 구이 -->
+  <path d="M47 45 L56.5 48.5 C57.8 52.5 54.5 54.8 50.5 53 L45.8 49 Z"
+        fill="#DC4E34" stroke="#5A3A2B" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M44 47 L47.2 54.5 C43.2 56 39.5 54.2 39.5 50.5 L41.5 47 Z"
+        fill="#C83E26" stroke="#5A3A2B" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M32 25.5 C36.5 19.8 46.5 21 51.5 27.8 C56 33.8 55 42.5 48 47 C42.2 50.5 34 47.5 30.8 40.8 C28.5 35.5 29 29.5 32 25.5 Z"
+        fill="#E25236" stroke="#5A3A2B" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M35.5 27 C39 24.2 44.8 25.8 47.5 31 C49.8 35.5 48.5 41 44.5 43.2 C40.5 45 35.5 41.5 34.2 36.5 C33.2 32.5 33.8 28.8 35.5 27 Z"
+        fill="#FCE0AE" stroke="#A65E32" stroke-width="1.5"/>
+  <!-- 랍스터 마디 결 -->
+  <path d="M36.2 32.2 Q41.5 30.5 46.5 33.8" fill="none" stroke="#C87E45" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M36.8 37.8 Q41.5 36.8 45.5 39.8" fill="none" stroke="#C87E45" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div><div class="item-text"><div class="item-name">양고기 &amp; 랍스터구이</div></div></li><li class="menu-item"><div class="item-icon"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="알리오올리오">
+  <ellipse cx="32" cy="53.5" rx="21" ry="3.5" fill="#ECE2D2"/>
+  <!-- 파스타 접시 -->
+  <ellipse cx="32" cy="44" rx="23" ry="9.5" fill="#F4EAD7" stroke="#5A3A2B" stroke-width="1.9"/>
+  <ellipse cx="32" cy="43.5" rx="17" ry="6" fill="#FAF4E8" stroke="#C8A252" stroke-width="1.2"/>
+  <!-- 돌돌 말린 스파게티 면 -->
+  <path d="M16 40 C15 29 23 22 32.5 22 C42 22 49.5 29 48 40 C46 46.5 18 46.5 16 40 Z"
+        fill="#EFC978" stroke="#5A3A2B" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- 면발 결 곡선들 -->
+  <path d="M20 38 C21 31 28 27 36 28 C42 29 45 34 43 39"
+        fill="none" stroke="#C6943E" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M22 41.5 C26 35 35 33 42 37"
+        fill="none" stroke="#C6943E" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M24 31 C29 25 38 25 43 30.5"
+        fill="none" stroke="#C6943E" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M19 34.5 C24 31 32 30.5 38 33.5"
+        fill="none" stroke="#C6943E" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- 구운 마늘 슬라이스 -->
+  <ellipse cx="26.5" cy="31" rx="4.2" ry="2.7" transform="rotate(-20 26.5 31)"
+           fill="#FBF0CE" stroke="#B6803A" stroke-width="1.4"/>
+  <ellipse cx="37.5" cy="33" rx="4" ry="2.6" transform="rotate(18 37.5 33)"
+           fill="#FBF0CE" stroke="#B6803A" stroke-width="1.4"/>
+  <ellipse cx="31" cy="38.5" rx="3.6" ry="2.3" transform="rotate(-6 31 38.5)"
+           fill="#FBF0CE" stroke="#B6803A" stroke-width="1.4"/>
+  <!-- 페페론치노 고추 조각 & 파슬리 -->
+  <path d="M32 25.5 C34.5 23 38 24 39 26.5 C36.5 27.5 33.5 27.2 32 25.5 Z"
+        fill="#CC3B3B" stroke="#6E1E1E" stroke-width="1.1"/>
+  <circle cx="29.5" cy="28" r="1.6" fill="#4D8047"/>
+  <circle cx="36" cy="37.5" r="1.6" fill="#4D8047"/>
+  <circle cx="23.5" cy="36.5" r="1.4" fill="#4D8047"/>
+</svg></div><div class="item-text"><div class="item-name">알리오올리오</div></div></li></ul></section><section class="menu-section"><div class="section-heading"><span class="section-line"></span><span class="section-title">DESSERT</span><span class="section-line"></span></div><ul class="menu-list"><li class="menu-item"><div class="item-icon"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="딸기산타">
+  <ellipse cx="32" cy="56" rx="14" ry="3.2" fill="#ECE2D2"/>
+  <!-- 딸기 아랫몸통 -->
+  <path d="M18 36 C17 48 24 55 32 55 C40 55 47 48 46 36 Z"
+        fill="#D63E4A" stroke="#5A3A2B" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- 딸기 씨 -->
+  <ellipse cx="25" cy="43" rx="1.1" ry="1.6" fill="#F8DF9D"/>
+  <ellipse cx="32" cy="46" rx="1.1" ry="1.6" fill="#F8DF9D"/>
+  <ellipse cx="39" cy="43" rx="1.1" ry="1.6" fill="#F8DF9D"/>
+  <ellipse cx="28.5" cy="50" rx="1" ry="1.5" fill="#F8DF9D"/>
+  <ellipse cx="35.5" cy="50" rx="1" ry="1.5" fill="#F8DF9D"/>
+  <!-- 생크림 산타 얼굴 -->
+  <path d="M16.5 34.5 C15 28 20 24.5 24.5 25.5 C27.5 22.5 36.5 22.5 39.5 25.5 C44 24.5 49 28 47.5 34.5 C45 38 40 38.5 36.5 37.2 C34 39 30 39 27.5 37.2 C24 38.5 19 38 16.5 34.5 Z"
+        fill="#FFFDF8" stroke="#5A3A2B" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- 산타 얼굴 표정 -->
+  <circle cx="27.5" cy="31" r="1.8" fill="#442B20"/>
+  <circle cx="36.5" cy="31" r="1.8" fill="#442B20"/>
+  <ellipse cx="23.5" cy="33.5" rx="2.3" ry="1.3" fill="#F2A4A8" opacity="0.85"/>
+  <ellipse cx="40.5" cy="33.5" rx="2.3" ry="1.3" fill="#F2A4A8" opacity="0.85"/>
+  <path d="M30.2 33.8 Q32 35.4 33.8 33.8" fill="none" stroke="#5A3A2B" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- 빨간 산타 모자 (딸기 꼭대기) -->
+  <path d="M20.5 25.5 C22.5 15 30 10.5 38.5 12 C42 12.8 43.5 16.5 43.5 25.5 Q32 23 20.5 25.5 Z"
+        fill="#D63E4A" stroke="#5A3A2B" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- 모자 끝 하얀 생크림 방울 -->
+  <circle cx="42" cy="12" r="4.3" fill="#FFFDF8" stroke="#5A3A2B" stroke-width="1.9"/>
+</svg></div><div class="item-text"><div class="item-name">딸기산타</div></div></li><li class="menu-item"><div class="item-icon"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="훈제연어크림치즈">
+  <ellipse cx="32" cy="54.5" rx="19" ry="3.5" fill="#ECE2D2"/>
+  <!-- 도톰하고 부드러운 하얀 크림치즈 -->
+  <path d="M13 42 C13 31 20.5 27 32 27 C43.5 27 51 31 51 42 C51 49.5 43 52.8 32 52.8 C21 52.8 13 49.5 13 42 Z"
+        fill="#FFFDF8" stroke="#5A3A2B" stroke-width="2" stroke-linejoin="round"/>
+  <!-- 크림치즈 하단 은은한 입체 음영 -->
+  <path d="M15.5 43.8 C18.5 48.5 25 50.8 32 50.8 C39 50.8 45.5 48.5 48.5 43.8 C44.5 46.8 38 48 32 48 C26 48 19.5 46.8 15.5 43.8 Z"
+        fill="#EFE6D5"/>
+  <path d="M21 43.5 Q32 46.2 43 43.5" fill="none" stroke="#E5D9C4" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- 크림치즈 위에 곱게 올린 훈제연어 슬라이스 -->
+  <path d="M17 33 C16.5 22 25.5 16.5 34.8 18.2 C43.8 19.8 48 26 46 33.8 C42 38.2 35 35.8 30.5 37.8 C23.8 39.8 17.8 37.2 17 33 Z"
+        fill="#EE805C" stroke="#5A3A2B" stroke-width="2" stroke-linejoin="round"/>
+  <!-- 연어 접힌 결 -->
+  <path d="M21.5 31.2 C23 25.2 30 23.2 36.5 25.2 C41.2 26.8 43.2 30.5 41.2 34.2 C38 36.8 32.5 35.2 28.5 36.5 C23.8 37.6 20.8 34.5 21.5 31.2 Z"
+        fill="#F49270" stroke="#5A3A2B" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- 연어 특유의 흰 결 무늬 -->
+  <path d="M23.5 28.5 Q30 25 36.5 28" fill="none" stroke="#FCE0CE" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M25.5 33 Q32.5 29.8 39.5 32.5" fill="none" stroke="#FCE0CE" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M27.5 23.2 Q34.5 21.2 41 24.8" fill="none" stroke="#FCE0CE" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- 작은 허브 잎과 케이퍼 포인트 -->
+  <path d="M31.5 19.5 C29.5 13.8 24.2 12.2 22 15 C24.8 17.6 28.5 19 31.5 19.5 Z"
+        fill="#5B8C54" stroke="#42633D" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M32.8 19 C35 13.4 40.2 12 42.5 14.8 C39.8 17.4 36 18.6 32.8 19 Z"
+        fill="#6DA165" stroke="#42633D" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="32.2" cy="20" r="2.1" fill="#466941" stroke="#314B2D" stroke-width="1.1"/>
+</svg></div><div class="item-text"><div class="item-name">훈제연어크림치즈</div></div></li><li class="menu-item"><div class="item-icon"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="간단한 안주 플래터">
+  <ellipse cx="31" cy="54" rx="21" ry="3.5" fill="#ECE2D2"/>
+  <!-- 나무 플래터 보드 -->
+  <path d="M12 36 C12 31.5 15.5 29 20 29 L41 29 C45.5 29 48.5 32 49.5 36.5 L55.5 36.5 C57.2 36.5 58 37.8 58 39.2 C58 40.6 57.2 41.8 55.5 41.8 L49.5 41.8 C48.5 46.5 45.5 50 41 50 L20 50 C15.5 50 12 46.5 12 42 Z"
+        fill="#CEA374" stroke="#5A3A2B" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- 사각 크래커 (뒤/오른쪽) -->
+  <rect x="31.5" y="21" width="16" height="16" rx="2.8" transform="rotate(10 39.5 29)"
+        fill="#EBC484" stroke="#5A3A2B" stroke-width="1.8"/>
+  <circle cx="36.5" cy="26.5" r="1" fill="#8C6239"/>
+  <circle cx="42" cy="27.5" r="1" fill="#8C6239"/>
+  <circle cx="39" cy="30" r="1" fill="#8C6239"/>
+  <circle cx="35.5" cy="32" r="1" fill="#8C6239"/>
+  <circle cx="41" cy="33" r="1" fill="#8C6239"/>
+  <!-- 삼각 치즈 조각 (왼쪽) -->
+  <path d="M15 35 L26 19.5 L37.5 29.5 L26.5 40.5 Z"
+        fill="#F8D670" stroke="#5A3A2B" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M15 35 L26.5 40.5 L26.5 46.5 L15 41 Z"
+        fill="#E5B748" stroke="#5A3A2B" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M26.5 40.5 L37.5 29.5 L37.5 35.5 L26.5 46.5 Z"
+        fill="#D6A438" stroke="#5A3A2B" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- 치즈 구멍 -->
+  <circle cx="25.5" cy="29.5" r="2.2" fill="#D9A73B"/>
+  <circle cx="21" cy="34.5" r="1.5" fill="#D9A73B"/>
+  <circle cx="31" cy="39" r="1.4" fill="#B98724"/>
+  <!-- 와인색 포도알 포인트 -->
+  <circle cx="39" cy="43.5" r="3.4" fill="#7D2338" stroke="#4D1522" stroke-width="1.4"/>
+  <circle cx="44" cy="42.5" r="3.2" fill="#922D45" stroke="#4D1522" stroke-width="1.4"/>
+  <circle cx="41.8" cy="38.5" r="3.1" fill="#7D2338" stroke="#4D1522" stroke-width="1.4"/>
+  <circle cx="38" cy="42.3" r="0.9" fill="#E8B8C2"/>
+  <circle cx="43.2" cy="41.3" r="0.9" fill="#E8B8C2"/>
+</svg></div><div class="item-text"><div class="item-name">간단한 안주 플래터</div><div class="item-desc">치즈 · 크래커</div></div></li></ul></section>
+  </div>
+
+  
+
+  <footer class="card-footer">
+    <div class="footer-divider" aria-hidden="true"></div>
+    <p class="footer-text">함께해 주셔서 감사합니다</p>
+  </footer>
+</main>
+          <div class="flip-cast-shadow" id="flipCastShadow" aria-hidden="true"></div>
+        </div>
+
+        <div class="cover-leaf" id="coverLeaf">
+          <div class="cover-face cover-front">
+  <div class="card-surface cover-surface">
+    <svg class="paper-texture" viewBox="0 0 720 1040" preserveAspectRatio="none"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <filter id="cottonPaper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4"
+                    stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise">
+        <feFuncA type="linear" slope="0.065"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="720" height="1040" filter="url(#cottonPaper)"/>
+</svg>
+    <svg class="classic-frame" viewBox="0 0 668 988" preserveAspectRatio="none"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- 바깥 골드 노치 프레임 -->
+  <path d="M 38 14 L 630 14 A 24 24 0 0 0 654 38 L 654 950 A 24 24 0 0 0 630 974 L 38 974 A 24 24 0 0 0 14 950 L 14 38 A 24 24 0 0 0 38 14 Z"
+        fill="none" stroke="#C5A052" stroke-width="2.2"/>
+  <!-- 안쪽 샴페인 골드 노치 프레임 -->
+  <path d="M 43 22 L 625 22 A 21 21 0 0 0 646 43 L 646 945 A 21 21 0 0 0 625 966 L 43 966 A 21 21 0 0 0 22 945 L 22 43 A 21 21 0 0 0 43 22 Z"
+        fill="none" stroke="#DFC380" stroke-width="1.15"/>
+  <!-- 네 귀퉁이 작은 골드 다이아몬드 장식 -->
+  <g fill="#C5A052">
+    <path d="M 27 21 L 29.5 27 L 27 33 L 24.5 27 Z"/>
+    <path d="M 641 21 L 643.5 27 L 641 33 L 638.5 27 Z"/>
+    <path d="M 27 955 L 29.5 961 L 27 967 L 24.5 961 Z"/>
+    <path d="M 641 955 L 643.5 961 L 641 967 L 638.5 961 Z"/>
+  </g>
+</svg>
+    <svg class="snowflake-backdrop" viewBox="0 0 624 944" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+  <defs>
+    <!-- 정교한 6각 눈꽃송이 -->
+    <g id="flakeOrnate" stroke="#C9A557" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g stroke-width="1.5">
+        <line x1="0" y1="-22" x2="0" y2="22"/>
+        <line x1="-19.05" y1="-11" x2="19.05" y2="11"/>
+        <line x1="-19.05" y1="11" x2="19.05" y2="-11"/>
+      </g>
+      <g stroke-width="1.25">
+        <path d="M-4.5,-15 L0,-11 L4.5,-15 M-3.5,-9 L0,-6 L3.5,-9"/>
+        <path d="M-4.5,-15 L0,-11 L4.5,-15 M-3.5,-9 L0,-6 L3.5,-9" transform="rotate(60)"/>
+        <path d="M-4.5,-15 L0,-11 L4.5,-15 M-3.5,-9 L0,-6 L3.5,-9" transform="rotate(120)"/>
+        <path d="M-4.5,-15 L0,-11 L4.5,-15 M-3.5,-9 L0,-6 L3.5,-9" transform="rotate(180)"/>
+        <path d="M-4.5,-15 L0,-11 L4.5,-15 M-3.5,-9 L0,-6 L3.5,-9" transform="rotate(240)"/>
+        <path d="M-4.5,-15 L0,-11 L4.5,-15 M-3.5,-9 L0,-6 L3.5,-9" transform="rotate(300)"/>
+      </g>
+      <circle cx="0" cy="0" r="3" fill="#FCF9F2" stroke-width="1.3"/>
+      <circle cx="0" cy="-22" r="1.4" fill="#C9A557" stroke="none"/>
+      <circle cx="0" cy="22" r="1.4" fill="#C9A557" stroke="none"/>
+      <circle cx="19.05" cy="-11" r="1.4" fill="#C9A557" stroke="none"/>
+      <circle cx="-19.05" cy="11" r="1.4" fill="#C9A557" stroke="none"/>
+      <circle cx="19.05" cy="11" r="1.4" fill="#C9A557" stroke="none"/>
+      <circle cx="-19.05" cy="-11" r="1.4" fill="#C9A557" stroke="none"/>
+    </g>
+
+    <!-- 아기자기한 6각 눈꽃송이 -->
+    <g id="flakeDelicate" stroke="#CFAF69" stroke-linecap="round" fill="none">
+      <g stroke-width="1.35">
+        <line x1="0" y1="-15" x2="0" y2="15"/>
+        <line x1="-13" y1="-7.5" x2="13" y2="7.5"/>
+        <line x1="-13" y1="7.5" x2="13" y2="-7.5"/>
+      </g>
+      <g stroke-width="1.15">
+        <path d="M-3.2,-10.5 L0,-7.5 L3.2,-10.5"/>
+        <path d="M-3.2,-10.5 L0,-7.5 L3.2,-10.5" transform="rotate(60)"/>
+        <path d="M-3.2,-10.5 L0,-7.5 L3.2,-10.5" transform="rotate(120)"/>
+        <path d="M-3.2,-10.5 L0,-7.5 L3.2,-10.5" transform="rotate(180)"/>
+        <path d="M-3.2,-10.5 L0,-7.5 L3.2,-10.5" transform="rotate(240)"/>
+        <path d="M-3.2,-10.5 L0,-7.5 L3.2,-10.5" transform="rotate(300)"/>
+      </g>
+      <circle cx="0" cy="0" r="1.8" fill="#CFAF69" stroke="none"/>
+    </g>
+
+    <!-- 작은 반짝 눈별 -->
+    <g id="flakeStar" stroke="#D1B26E" stroke-linecap="round" fill="none" stroke-width="1.3">
+      <line x1="0" y1="-9" x2="0" y2="9"/>
+      <line x1="-9" y1="0" x2="9" y2="0"/>
+      <line x1="-5.5" y1="-5.5" x2="5.5" y2="5.5"/>
+      <line x1="-5.5" y1="5.5" x2="5.5" y2="-5.5"/>
+      <circle cx="0" cy="0" r="1.6" fill="#D1B26E" stroke="none"/>
+    </g>
+  </defs>
+
+  <!-- 상단 여백 눈꽃송이 -->
+  <use href="#flakeOrnate" transform="translate(62, 54) scale(1.04)" opacity="0.34"/>
+  <use href="#flakeDelicate" transform="translate(148, 36) scale(0.86)" opacity="0.32"/>
+  <use href="#flakeStar" transform="translate(216, 62) scale(0.88)" opacity="0.30"/>
+  <use href="#flakeOrnate" transform="translate(562, 56) scale(1.04)" opacity="0.34"/>
+  <use href="#flakeDelicate" transform="translate(476, 38) scale(0.88)" opacity="0.32"/>
+  <use href="#flakeStar" transform="translate(408, 64) scale(0.88)" opacity="0.30"/>
+  <use href="#flakeDelicate" transform="translate(96, 174) scale(0.95)" opacity="0.26"/>
+  <use href="#flakeDelicate" transform="translate(528, 176) scale(0.9)" opacity="0.26"/>
+
+  <!-- 좌우 가장자리 여백 눈꽃송이 -->
+  <use href="#flakeOrnate" transform="translate(58, 300) scale(1.05)" opacity="0.28"/>
+  <use href="#flakeStar" transform="translate(100, 418) scale(0.95)" opacity="0.30"/>
+  <use href="#flakeDelicate" transform="translate(54, 520) scale(1.15)" opacity="0.30"/>
+  <use href="#flakeOrnate" transform="translate(78, 650) scale(1.15)" opacity="0.28"/>
+  <use href="#flakeStar" transform="translate(52, 764) scale(0.95)" opacity="0.32"/>
+  <use href="#flakeDelicate" transform="translate(82, 870) scale(0.95)" opacity="0.30"/>
+
+  <use href="#flakeDelicate" transform="translate(566, 286) scale(1.1)" opacity="0.28"/>
+  <use href="#flakeStar" transform="translate(528, 398) scale(0.92)" opacity="0.30"/>
+  <use href="#flakeOrnate" transform="translate(568, 512) scale(1.18)" opacity="0.28"/>
+  <use href="#flakeDelicate" transform="translate(534, 648) scale(1.0)" opacity="0.28"/>
+  <use href="#flakeOrnate" transform="translate(562, 756) scale(1.02)" opacity="0.32"/>
+  <use href="#flakeStar" transform="translate(542, 872) scale(0.95)" opacity="0.30"/>
+
+  <!-- 은은하게 흩날리는 작은 눈송이 점들 -->
+  <g fill="#D4B572">
+    <circle cx="48" cy="136" r="2.2" opacity="0.34"/>
+    <circle cx="176" cy="116" r="1.9" opacity="0.28"/>
+    <circle cx="446" cy="118" r="2.0" opacity="0.28"/>
+    <circle cx="576" cy="142" r="2.3" opacity="0.34"/>
+    <circle cx="132" cy="236" r="2.1" opacity="0.26"/>
+    <circle cx="494" cy="232" r="2.1" opacity="0.26"/>
+    <circle cx="44" cy="390" r="2.4" opacity="0.30"/>
+    <circle cx="582" cy="378" r="2.2" opacity="0.30"/>
+    <circle cx="106" cy="586" r="1.9" opacity="0.26"/>
+    <circle cx="516" cy="582" r="2.0" opacity="0.26"/>
+    <circle cx="48" cy="722" r="2.1" opacity="0.30"/>
+    <circle cx="578" cy="702" r="2.3" opacity="0.30"/>
+    <circle cx="176" cy="868" r="2.0" opacity="0.30"/>
+    <circle cx="448" cy="870" r="2.0" opacity="0.30"/>
+    <circle cx="80" cy="884" r="2.4" opacity="0.32"/>
+    <circle cx="546" cy="882" r="2.4" opacity="0.32"/>
+  </g>
+</svg>
+    <div class="botanical botanical-tl"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- 부드러운 솔가지 줄기 -->
+  <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 작은 솔잎 결 -->
+  <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
+    <line x1="34" y1="15" x2="41" y2="8"/>
+    <line x1="48" y1="15" x2="55" y2="9"/>
+    <line x1="60" y1="14" x2="67" y2="9"/>
+    <line x1="44" y1="16" x2="49" y2="23"/>
+    <line x1="58" y1="14" x2="63" y2="21"/>
+    <line x1="15" y1="34" x2="8" y2="41"/>
+    <line x1="15" y1="48" x2="9" y2="55"/>
+    <line x1="14" y1="60" x2="9" y2="67"/>
+    <line x1="16" y1="44" x2="23" y2="49"/>
+    <line x1="14" y1="58" x2="21" y2="63"/>
+  </g>
+  <!-- 골드 장식 잔잎 -->
+  <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
+        fill="#DEC078" opacity="0.72"/>
+  <!-- 호랑가시나무(홀리) 잎 2장 -->
+  <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
+        fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
+  <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
+        fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
+  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
+  <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
+  <!-- 베리 하이라이트 -->
+  <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
+  <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
+  <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
+</svg></div><div class="botanical botanical-tr"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- 부드러운 솔가지 줄기 -->
+  <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 작은 솔잎 결 -->
+  <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
+    <line x1="34" y1="15" x2="41" y2="8"/>
+    <line x1="48" y1="15" x2="55" y2="9"/>
+    <line x1="60" y1="14" x2="67" y2="9"/>
+    <line x1="44" y1="16" x2="49" y2="23"/>
+    <line x1="58" y1="14" x2="63" y2="21"/>
+    <line x1="15" y1="34" x2="8" y2="41"/>
+    <line x1="15" y1="48" x2="9" y2="55"/>
+    <line x1="14" y1="60" x2="9" y2="67"/>
+    <line x1="16" y1="44" x2="23" y2="49"/>
+    <line x1="14" y1="58" x2="21" y2="63"/>
+  </g>
+  <!-- 골드 장식 잔잎 -->
+  <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
+        fill="#DEC078" opacity="0.72"/>
+  <!-- 호랑가시나무(홀리) 잎 2장 -->
+  <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
+        fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
+  <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
+        fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
+  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
+  <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
+  <!-- 베리 하이라이트 -->
+  <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
+  <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
+  <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
+</svg></div><div class="botanical botanical-bl"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- 부드러운 솔가지 줄기 -->
+  <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 작은 솔잎 결 -->
+  <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
+    <line x1="34" y1="15" x2="41" y2="8"/>
+    <line x1="48" y1="15" x2="55" y2="9"/>
+    <line x1="60" y1="14" x2="67" y2="9"/>
+    <line x1="44" y1="16" x2="49" y2="23"/>
+    <line x1="58" y1="14" x2="63" y2="21"/>
+    <line x1="15" y1="34" x2="8" y2="41"/>
+    <line x1="15" y1="48" x2="9" y2="55"/>
+    <line x1="14" y1="60" x2="9" y2="67"/>
+    <line x1="16" y1="44" x2="23" y2="49"/>
+    <line x1="14" y1="58" x2="21" y2="63"/>
+  </g>
+  <!-- 골드 장식 잔잎 -->
+  <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
+        fill="#DEC078" opacity="0.72"/>
+  <!-- 호랑가시나무(홀리) 잎 2장 -->
+  <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
+        fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
+  <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
+        fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
+  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
+  <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
+  <!-- 베리 하이라이트 -->
+  <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
+  <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
+  <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
+</svg></div><div class="botanical botanical-br"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- 부드러운 솔가지 줄기 -->
+  <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 작은 솔잎 결 -->
+  <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
+    <line x1="34" y1="15" x2="41" y2="8"/>
+    <line x1="48" y1="15" x2="55" y2="9"/>
+    <line x1="60" y1="14" x2="67" y2="9"/>
+    <line x1="44" y1="16" x2="49" y2="23"/>
+    <line x1="58" y1="14" x2="63" y2="21"/>
+    <line x1="15" y1="34" x2="8" y2="41"/>
+    <line x1="15" y1="48" x2="9" y2="55"/>
+    <line x1="14" y1="60" x2="9" y2="67"/>
+    <line x1="16" y1="44" x2="23" y2="49"/>
+    <line x1="14" y1="58" x2="21" y2="63"/>
+  </g>
+  <!-- 골드 장식 잔잎 -->
+  <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
+        fill="#DEC078" opacity="0.72"/>
+  <!-- 호랑가시나무(홀리) 잎 2장 -->
+  <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
+        fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
+  <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
+        fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
+  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
+  <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
+  <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
+  <!-- 베리 하이라이트 -->
+  <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
+  <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
+  <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
+</svg></div>
+    <div class="spine-crease" aria-hidden="true"></div>
+
+    <div class="cover-content">
+      <p class="cover-eyebrow">MERRY CHRISTMAS</p>
+      <p class="cover-date">DECEMBER 27</p>
+
+      <div class="cover-wreath-box">
+        <svg viewBox="0 0 210 210" width="188" height="188" xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+  <circle cx="105" cy="105" r="84" fill="none" stroke="#D7B973" stroke-width="1.5" opacity="0.85"/>
+  <circle cx="105" cy="105" r="76" fill="none" stroke="#C5A052" stroke-width="1.1"
+          stroke-dasharray="4 4" opacity="0.72"/>
+  <!-- 리스 주변 작은 잎사귀와 베리 점 -->
+  <g fill="#5A875E" opacity="0.75">
+    <ellipse cx="105" cy="21" rx="7" ry="3.2" transform="rotate(-12 105 21)"/>
+    <ellipse cx="147" cy="32" rx="7" ry="3.2" transform="rotate(24 147 32)"/>
+    <ellipse cx="177" cy="63" rx="7" ry="3.2" transform="rotate(58 177 63)"/>
+    <ellipse cx="189" cy="105" rx="7" ry="3.2" transform="rotate(90 189 105)"/>
+    <ellipse cx="177" cy="147" rx="7" ry="3.2" transform="rotate(122 177 147)"/>
+    <ellipse cx="147" cy="178" rx="7" ry="3.2" transform="rotate(155 147 178)"/>
+    <ellipse cx="105" cy="189" rx="7" ry="3.2" transform="rotate(180 105 189)"/>
+    <ellipse cx="63" cy="178" rx="7" ry="3.2" transform="rotate(205 63 178)"/>
+    <ellipse cx="33" cy="147" rx="7" ry="3.2" transform="rotate(238 33 147)"/>
+    <ellipse cx="21" cy="105" rx="7" ry="3.2" transform="rotate(270 21 105)"/>
+    <ellipse cx="33" cy="63" rx="7" ry="3.2" transform="rotate(302 33 63)"/>
+    <ellipse cx="63" cy="32" rx="7" ry="3.2" transform="rotate(335 63 32)"/>
+  </g>
+  <g fill="#9A263C" opacity="0.82">
+    <circle cx="127" cy="24" r="3"/>
+    <circle cx="165" cy="46" r="3"/>
+    <circle cx="186" cy="84" r="3"/>
+    <circle cx="186" cy="126" r="3"/>
+    <circle cx="165" cy="164" r="3"/>
+    <circle cx="127" cy="186" r="3"/>
+    <circle cx="83" cy="186" r="3"/>
+    <circle cx="45" cy="164" r="3"/>
+    <circle cx="24" cy="126" r="3"/>
+    <circle cx="24" cy="84" r="3"/>
+    <circle cx="45" cy="46" r="3"/>
+    <circle cx="83" cy="24" r="3"/>
+  </g>
+</svg>
+        <div class="cover-tree-center"><svg viewBox="0 0 80 86" width="64" height="68" xmlns="http://www.w3.org/2000/svg"
+     aria-label="크리스마스트리 일러스트">
+  <defs>
+    <linearGradient id="treeGradTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5B8F65"/>
+      <stop offset="100%" stop-color="#44734E"/>
+    </linearGradient>
+    <linearGradient id="treeGradMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4C7F57"/>
+      <stop offset="100%" stop-color="#376442"/>
+    </linearGradient>
+    <linearGradient id="treeGradBot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3E6E49"/>
+      <stop offset="100%" stop-color="#2D5537"/>
+    </linearGradient>
+  </defs>
+  <!-- 바닥 그림자 -->
+  <ellipse cx="40" cy="80.5" rx="16" ry="3" fill="#EAE0CE"/>
+  <!-- 나무 줄기 -->
+  <rect x="35.5" y="69" width="9" height="11" rx="2.5"
+        fill="#8A5C40" stroke="#5A3A2B" stroke-width="1.6"/>
+  <!-- 3단 나뭇잎 -->
+  <path d="M40 43 L16 69 Q40 75 64 69 Z"
+        fill="url(#treeGradBot)" stroke="#35513A" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M40 31 L21 54 Q40 59 59 54 Z"
+        fill="url(#treeGradMid)" stroke="#35513A" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M40 20 L27 38 Q40 42 53 38 Z"
+        fill="url(#treeGradTop)" stroke="#35513A" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- 골드 가랜드 곡선 -->
+  <path d="M29 36 Q40 41 51 35" fill="none" stroke="#E4C16B" stroke-width="1.3"
+        stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+  <path d="M23 51 Q40 57 57 50" fill="none" stroke="#E4C16B" stroke-width="1.3"
+        stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+  <path d="M19 66 Q40 72 61 65" fill="none" stroke="#E4C16B" stroke-width="1.3"
+        stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+  <!-- 작은 오너먼트 장식 -->
+  <circle cx="35" cy="33" r="2.3" fill="#A6283B"/>
+  <circle cx="44" cy="35" r="2.1" fill="#E8C362"/>
+  <circle cx="31" cy="48" r="2.3" fill="#FFF7E6"/>
+  <circle cx="41" cy="46" r="2.5" fill="#A6283B"/>
+  <circle cx="50" cy="49" r="2.2" fill="#E8C362"/>
+  <circle cx="27" cy="63" r="2.4" fill="#E8C362"/>
+  <circle cx="38" cy="61" r="2.3" fill="#FFF7E6"/>
+  <circle cx="49" cy="63" r="2.5" fill="#A6283B"/>
+  <!-- 꼭대기 골드 별 -->
+  <path d="M40 4.5 L42.4 10 L48.2 10.5 L43.7 14.3 L45.1 20 L40 16.8 L34.9 20 L36.3 14.3 L31.8 10.5 L37.6 10 Z"
+        fill="#E5BC58" stroke="#A67E2A" stroke-width="1.3" stroke-linejoin="round"/>
+  <!-- 별 옆 작은 반짝이 -->
+  <circle cx="25" cy="14" r="1.2" fill="#D4B062"/>
+  <circle cx="55" cy="14" r="1.2" fill="#D4B062"/>
+</svg></div>
+      </div>
+
+      <h1 class="cover-title">Winter Table</h1>
+      <p class="cover-subtitle">12월 27일 · 따뜻한 겨울모임</p>
+      <div class="dot-divider" aria-hidden="true"><span class="dot" style="background-color: #8A2338;"></span><span class="dot" style="background-color: #4B7A57;"></span><span class="dot" style="background-color: #D4A84B;"></span><span class="dot" style="background-color: #C85D63;"></span><span class="dot" style="background-color: #7E9B76;"></span></div>
+
+      <div class="wax-seal-wrap"><svg viewBox="0 0 116 116" width="94" height="94" xmlns="http://www.w3.org/2000/svg"
+     aria-label="와인색 왁스 씰 도장">
+  <defs>
+    <radialGradient id="waxOuterGrad" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#A12E45"/>
+      <stop offset="52%" stop-color="#7B1E32"/>
+      <stop offset="100%" stop-color="#51101E"/>
+    </radialGradient>
+    <radialGradient id="waxInnerGrad" cx="42%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#8B2338"/>
+      <stop offset="72%" stop-color="#6B182A"/>
+      <stop offset="100%" stop-color="#4A0E1B"/>
+    </radialGradient>
+    <filter id="sealShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#4D241E" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <g filter="url(#sealShadow)">
+    <!-- 수제 밀랍 유기적 외곽 -->
+    <path d="M 58 8 C 71 7 82 12 91 20 C 100 28 107 39 107 53 C 108 68 103 82 93 92 C 83 102 69 108 55 107 C 41 107 28 102 19 92 C 10 82 7 69 8 55 C 9 41 14 28 24 19 C 33 11 45 8 58 8 Z"
+          fill="url(#waxOuterGrad)" stroke="#480E1B" stroke-width="1.4"/>
+    <!-- 안쪽 눌린 도장 테두리 -->
+    <circle cx="58" cy="57.5" r="35.5" fill="url(#waxInnerGrad)"
+            stroke="#B4475B" stroke-width="1.6" opacity="0.92"/>
+    <circle cx="58" cy="57.5" r="31.5" fill="none"
+            stroke="#DFBE74" stroke-width="1.2" stroke-dasharray="2.6 2.8" opacity="0.88"/>
+    <!-- 금박 별 & 작은 반짝이 문양 -->
+    <path d="M 58 37 L 62.6 50.6 L 76.5 52 L 65.8 60.8 L 69 74.5 L 58 66.8 L 47 74.5 L 50.2 60.8 L 39.5 52 L 53.4 50.6 Z"
+          fill="#E8C778" stroke="#A67D2C" stroke-width="1.1" stroke-linejoin="round"/>
+    <circle cx="38" cy="40" r="1.7" fill="#E8C778" opacity="0.85"/>
+    <circle cx="78" cy="40" r="1.7" fill="#E8C778" opacity="0.85"/>
+    <circle cx="58" cy="81" r="1.6" fill="#E8C778" opacity="0.85"/>
+  </g>
+</svg></div>
+      <p class="cover-hint">
+        <span>눌러서 펼쳐보기</span>
+        <span class="hint-arrow" aria-hidden="true">→</span>
+      </p>
+    </div>
+
+    <div class="page-curl-hint" aria-hidden="true"></div>
+  </div>
+</div>
+<div class="cover-face cover-back" aria-hidden="true">
+  <div class="card-surface cover-back-surface">
+    <svg class="paper-texture" viewBox="0 0 720 1040" preserveAspectRatio="none"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <filter id="cottonPaper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4"
+                    stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise">
+        <feFuncA type="linear" slope="0.065"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="720" height="1040" filter="url(#cottonPaper)"/>
+</svg>
+    <svg class="classic-frame" viewBox="0 0 668 988" preserveAspectRatio="none"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- 바깥 골드 노치 프레임 -->
+  <path d="M 38 14 L 630 14 A 24 24 0 0 0 654 38 L 654 950 A 24 24 0 0 0 630 974 L 38 974 A 24 24 0 0 0 14 950 L 14 38 A 24 24 0 0 0 38 14 Z"
+        fill="none" stroke="#C5A052" stroke-width="2.2"/>
+  <!-- 안쪽 샴페인 골드 노치 프레임 -->
+  <path d="M 43 22 L 625 22 A 21 21 0 0 0 646 43 L 646 945 A 21 21 0 0 0 625 966 L 43 966 A 21 21 0 0 0 22 945 L 22 43 A 21 21 0 0 0 43 22 Z"
+        fill="none" stroke="#DFC380" stroke-width="1.15"/>
+  <!-- 네 귀퉁이 작은 골드 다이아몬드 장식 -->
+  <g fill="#C5A052">
+    <path d="M 27 21 L 29.5 27 L 27 33 L 24.5 27 Z"/>
+    <path d="M 641 21 L 643.5 27 L 641 33 L 638.5 27 Z"/>
+    <path d="M 27 955 L 29.5 961 L 27 967 L 24.5 961 Z"/>
+    <path d="M 641 955 L 643.5 961 L 641 967 L 638.5 961 Z"/>
+  </g>
+</svg>
+    <div class="cover-back-emblem">✦</div>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="floating-action" id="toggleCoverBtn">
+      ↺ 표지 다시 보기
+    </button>
+  </div>
+  <script>(function () {
+  const BASE_W = 720;
+  const BASE_H = 1040;
+  const scaler = document.getElementById("stageScaler");
+  const book = document.getElementById("bookScene");
+  const coverLeaf = document.getElementById("coverLeaf");
+  const castShadow = document.getElementById("flipCastShadow");
+  const toggleBtn = document.getElementById("toggleCoverBtn");
+
+  let isOpen = false;
+  let pointerStartX = null;
+  let isDragging = false;
+  let dragDeltaX = 0;
+
+  function fitStage() {
+    const padX = window.innerWidth <= 520 ? 8 : 28;
+    const padY = window.innerHeight <= 760 ? 12 : 44;
+    const scaleX = (window.innerWidth - padX) / BASE_W;
+    const scaleY = (window.innerHeight - padY) / BASE_H;
+    const scale = Math.min(scaleX, scaleY, 1.0);
+    scaler.style.transform = "scale(" + scale.toFixed(4) + ")";
+  }
+
+  function setOpenState(open) {
+    isOpen = open;
+    coverLeaf.style.transform = "";
+    castShadow.style.opacity = "";
+    book.classList.remove("is-dragging");
+    book.classList.toggle("is-open", isOpen);
+    document.body.classList.toggle("is-opened", isOpen);
+    book.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  function handlePointerDown(e) {
+    if (e.target === toggleBtn) return;
+    pointerStartX = e.clientX;
+    dragDeltaX = 0;
+    isDragging = false;
+  }
+
+  function handlePointerMove(e) {
+    if (pointerStartX === null) return;
+    dragDeltaX = e.clientX - pointerStartX;
+    if (Math.abs(dragDeltaX) < 12) return;
+
+    isDragging = true;
+    book.classList.add("is-dragging");
+    const width = Math.max(book.getBoundingClientRect().width, 240);
+    let progress = isOpen
+      ? 1 - Math.max(0, Math.min(1, dragDeltaX / (width * 0.72)))
+      : Math.max(0, Math.min(1, -dragDeltaX / (width * 0.72)));
+
+    const angle = -172 * progress;
+    coverLeaf.style.transform = "rotateY(" + angle.toFixed(1) + "deg)";
+    castShadow.style.opacity = (0.45 * (1 - progress)).toFixed(3);
+  }
+
+  function handlePointerUp() {
+    if (pointerStartX === null) return;
+    const moved = dragDeltaX;
+    pointerStartX = null;
+
+    if (!isDragging) {
+      setOpenState(!isOpen);
+      return;
+    }
+    if (!isOpen && moved < -48) {
+      setOpenState(true);
+    } else if (isOpen && moved > 48) {
+      setOpenState(false);
+    } else {
+      setOpenState(isOpen);
+    }
+    isDragging = false;
+  }
+
+  book.addEventListener("pointerdown", handlePointerDown);
+  window.addEventListener("pointermove", handlePointerMove);
+  window.addEventListener("pointerup", handlePointerUp);
+  window.addEventListener("pointercancel", handlePointerUp);
+
+  toggleBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    setOpenState(false);
+  });
+
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setOpenState(!isOpen);
+    } else if (e.key === "ArrowRight") {
+      setOpenState(true);
+    } else if (e.key === "ArrowLeft") {
+      setOpenState(false);
+    }
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("capture") === "1") {
+    document.body.classList.add("is-capture");
+  }
+  if (params.get("view") === "open") {
+    coverLeaf.style.transition = "none";
+    setOpenState(true);
+  }
+
+  window.addEventListener("resize", fitStage);
+  fitStage();
+})();</script>
+</body>
+</html>
