@@ -619,6 +619,7 @@ html, body {
 
 /* 25일 스페셜 배지 */
 .special-badge {
+  position: relative;
   margin-top: 6px;
   margin-bottom: 20px;
   padding: 13px 26px;
@@ -634,6 +635,23 @@ html, body {
   text-align: center;
   box-shadow: 0 5px 14px rgba(123, 30, 50, 0.22);
   white-space: nowrap;
+}
+
+.badge-lobster-icon {
+  position: absolute;
+  right: -18px;
+  top: -26px;
+  width: 52px;
+  height: 52px;
+  transform: rotate(8deg);
+  filter: drop-shadow(0 3px 6px rgba(74, 34, 24, 0.22));
+  pointer-events: none;
+}
+
+.badge-lobster-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* 하단 감사 문구 */
@@ -1115,7 +1133,42 @@ body.is-capture .floating-action {
 </svg></div><div class="item-text"><div class="item-name">간단한 안주 플래터</div><div class="item-desc">치즈 · 크래커</div></div></li></ul></section>
   </div>
 
-  <div class="special-badge">✦ 운이 좋으면 랍스터테일 버터구이 한 입도! ✦</div>
+  <div class="special-badge"><span>✦ 운이 좋으면 랍스터테일 버터구이 한 입도! ✦</span><span class="badge-lobster-icon"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="랍스터테일 버터구이 포인트">
+  <!-- 크림색 미세 스티커 테두리 효과용 외곽 -->
+  <g stroke="#FCF6E8" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M44 43 L56 46 C57.5 50.5 54 53.5 49.5 51.8 L43.5 47.5 Z" fill="#FCF6E8"/>
+    <path d="M40.5 46 L44.5 55.5 C40 57.2 35.8 55 36.2 50.5 L38.5 45.8 Z" fill="#FCF6E8"/>
+    <path d="M16 25 C20 14 34 12 44 20 C52 26.5 53 38 45.5 45 C39 50.5 27.5 48.5 20.5 41.5 C14.5 35.5 13.5 30 16 25 Z" fill="#FCF6E8"/>
+  </g>
+  <!-- 부채꼴 랍스터 꼬리 지느러미 3장 -->
+  <path d="M44 43 L56 46 C57.5 50.5 54 53.5 49.5 51.8 L43.5 47.5 Z"
+        fill="#E55336" stroke="#5A3022" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M42.5 45 L51 53.5 C48.2 56.5 44 56 42 52.5 L40.5 46.5 Z"
+        fill="#D64328" stroke="#5A3022" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M40.5 46 L44.5 55.5 C40 57.2 35.8 55 36.2 50.5 L38.5 45.8 Z"
+        fill="#E55336" stroke="#5A3022" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- 랍스터 테일 등껍질 몸통 -->
+  <path d="M16 25 C20 14 34 12 44 20 C52 26.5 53 38 45.5 45 C39 50.5 27.5 48.5 20.5 41.5 C14.5 35.5 13.5 30 16 25 Z"
+        fill="#EA593B" stroke="#5A3022" stroke-width="1.9" stroke-linejoin="round"/>
+  <!-- 껍질 마디 선 -->
+  <path d="M19 37 Q24 41 31 44" fill="none" stroke="#B8351E" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M36 16.5 Q42 20.5 46.5 27" fill="none" stroke="#F68B70" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- 가운데 탱글하고 노릇한 버터구이 속살 -->
+  <path d="M21 24.5 C24.5 18.5 34.5 18.5 40.5 24.8 C45.8 30.2 46 37.8 41.2 41.5 C36.2 45 27.5 42.2 22.8 36.2 C19.5 32 19 27.8 21 24.5 Z"
+        fill="#FDE3AD" stroke="#A65E2E" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- 버터구이 결 & 노릇한 그릴 포인트 -->
+  <path d="M24.5 27.5 Q31.5 24 38.5 28.5" fill="none" stroke="#D88A3C" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M25.5 33.5 Q32.5 30.5 39.5 34.8" fill="none" stroke="#D88A3C" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M28.5 38.5 Q34 36.8 38.8 39.2" fill="none" stroke="#D88A3C" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- 녹은 버터 광택 & 파슬리 점 -->
+  <ellipse cx="32" cy="29.5" rx="3.5" ry="2" transform="rotate(-18 32 29.5)" fill="#FFF4D1" opacity="0.8"/>
+  <circle cx="29.5" cy="31.5" r="1.5" fill="#4D8247"/>
+  <circle cx="36" cy="33" r="1.4" fill="#4D8247"/>
+  <circle cx="32.5" cy="36.5" r="1.2" fill="#4D8247"/>
+  <!-- 작은 골드 반짝이 -->
+  <path d="M13 13 L14.5 16.5 L18 18 L14.5 19.5 L13 23 L11.5 19.5 L8 18 L11.5 16.5 Z"
+        fill="#F4D372"/>
+</svg></span></div>
 
   <footer class="card-footer">
     <div class="footer-divider" aria-hidden="true"></div>
