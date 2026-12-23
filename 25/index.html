@@ -36,6 +36,7 @@
 html, body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   background: radial-gradient(circle at 50% 25%, #F6EFE3 0%, #EFE7DA 62%, #E3D6C2 100%);
   font-family: "Noto Serif KR", "SoftMyeongjoLocal", "Batang", serif;
@@ -48,22 +49,39 @@ html, body {
 .viewport {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 10px;
+  padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
   position: relative;
   overflow: hidden;
 }
 
+body.is-capture .viewport {
+  padding: 0;
+  gap: 0;
+}
+
+.stage-frame {
+  position: relative;
+  width: 0;
+  height: 0;
+  flex-shrink: 0;
+}
+
 .stage-scaler {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 720px;
   height: 1040px;
-  transform-origin: center center;
+  transform-origin: top left;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
 }
 
 .book-scene {
@@ -108,6 +126,12 @@ html, body {
   pointer-events: none;
   z-index: 6;
   mix-blend-mode: multiply;
+}
+
+@supports (-webkit-touch-callout: none) {
+  .paper-texture {
+    display: none;
+  }
 }
 
 .classic-frame {
@@ -197,10 +221,12 @@ html, body {
 
 .book-leaf.is-flipped {
   transform: rotateY(-172deg);
+  pointer-events: none;
 }
 
 .book-leaf[data-leaf="1"].is-flipped {
   transform: rotateY(-170deg);
+  pointer-events: none;
 }
 
 .book-scene.is-dragging .book-leaf {
@@ -216,11 +242,12 @@ html, body {
 }
 
 .leaf-front {
+  transform: rotateY(0deg) translateZ(1px);
   box-shadow: 0 12px 30px rgba(74, 48, 28, 0.14);
 }
 
 .leaf-back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
 }
 
 .cover-back-surface {
@@ -634,15 +661,16 @@ html, body {
   padding: 13px 26px;
   background: linear-gradient(135deg, #7B1E32 0%, #631626 100%);
   border: 2px solid #C5A052;
-  outline: 1px solid rgba(223, 195, 128, 0.55);
-  outline-offset: -5px;
   border-radius: 999px;
   color: #FCF6E8;
   font-size: 15.5px;
   font-weight: 500;
   letter-spacing: 0.4px;
   text-align: center;
-  box-shadow: 0 5px 14px rgba(123, 30, 50, 0.22);
+  box-shadow:
+    inset 0 0 0 3px rgba(107, 24, 42, 0.9),
+    inset 0 0 0 4px rgba(223, 195, 128, 0.55),
+    0 5px 14px rgba(123, 30, 50, 0.22);
   white-space: nowrap;
 }
 
@@ -773,6 +801,7 @@ html, body {
   color: #7B1E32;
   letter-spacing: 0.4px;
   margin-top: 2px;
+  white-space: nowrap;
 }
 
 .country-flag {
@@ -882,6 +911,7 @@ html, body {
   font-weight: 500;
   color: #856B5B;
   margin-top: 2px;
+  white-space: nowrap;
 }
 
 .drinks-badge {
@@ -918,24 +948,25 @@ html, body {
   letter-spacing: 1.4px;
 }
 
-/* 하단 플로팅 페이지 네비게이션 */
+/* 하단 페이지 네비게이션 */
 .floating-nav {
-  position: fixed;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%) translateY(16px);
+  position: relative;
   z-index: 30;
+  height: 44px;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
+  flex-shrink: 0;
   opacity: 0;
+  transform: translateY(8px);
   pointer-events: none;
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
 body.is-opened .floating-nav {
   opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
   pointer-events: auto;
 }
 
@@ -958,11 +989,13 @@ body.is-capture *::after {
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 600;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.4px;
   padding: 8px 16px;
   border-radius: 999px;
   box-shadow: 0 6px 18px rgba(74, 52, 38, 0.14);
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-btn.is-primary {
@@ -977,11 +1010,12 @@ body.is-capture *::after {
 </head>
 <body>
   <div class="viewport">
-    <div class="stage-scaler" id="stageScaler">
-      <div class="book-scene" id="bookScene" role="button" tabindex="0"
-           aria-label="초대장 책장 넘기기" aria-expanded="false">
-        <div class="paper-stack" aria-hidden="true"></div>
-        <div class="inside-layer">
+    <div class="stage-frame" id="stageFrame">
+      <div class="stage-scaler" id="stageScaler">
+        <div class="book-scene" id="bookScene" role="button" tabindex="0"
+             aria-label="초대장 책장 넘기기" aria-expanded="false">
+          <div class="paper-stack" aria-hidden="true"></div>
+          <div class="inside-layer">
           <section class="card-surface inside-surface drinks-surface">
   <svg class="paper-texture" viewBox="0 0 720 1040" preserveAspectRatio="none"
      xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -2462,6 +2496,7 @@ body.is-capture *::after {
   </div>
 </div>
         </div>
+        </div>
       </div>
     </div>
 
@@ -2475,6 +2510,7 @@ body.is-capture *::after {
   const BASE_W = 720;
   const BASE_H = 1040;
   const MAX_PAGE = 2;
+  const frame = document.getElementById("stageFrame");
   const scaler = document.getElementById("stageScaler");
   const book = document.getElementById("bookScene");
   const leaves = Array.from(document.querySelectorAll(".book-leaf"))
@@ -2495,11 +2531,20 @@ body.is-capture *::after {
   let dragDeltaX = 0;
 
   function fitStage() {
-    const padX = window.innerWidth <= 520 ? 8 : 28;
-    const padY = window.innerHeight <= 760 ? 12 : 44;
-    const scaleX = (window.innerWidth - padX) / BASE_W;
-    const scaleY = (window.innerHeight - padY) / BASE_H;
-    const scale = Math.min(scaleX, scaleY, 1.0);
+    const vpRect = document.querySelector(".viewport").getBoundingClientRect();
+    const rawW = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    const rawH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    const vw = Math.min(rawW, vpRect.width || rawW);
+    const vh = Math.min(rawH, vpRect.height || rawH);
+    const isCapture = document.body.classList.contains("is-capture");
+    const padX = isCapture ? 0 : (vw <= 520 ? 18 : 36);
+    const navReserve = isCapture ? 0 : 62;
+    const padY = isCapture ? 0 : ((vh <= 760 ? 22 : 34) + navReserve);
+    const scaleX = (vw - padX) / BASE_W;
+    const scaleY = (vh - padY) / BASE_H;
+    const scale = Math.max(0.2, Math.min(scaleX, scaleY, 1.0));
+    frame.style.width = Math.round(BASE_W * scale) + "px";
+    frame.style.height = Math.round(BASE_H * scale) + "px";
     scaler.style.transform = "scale(" + scale.toFixed(4) + ")";
   }
 
@@ -2652,6 +2697,9 @@ body.is-capture *::after {
   }
 
   window.addEventListener("resize", fitStage);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", fitStage);
+  }
   fitStage();
 })();</script>
 </body>
