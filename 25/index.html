@@ -765,11 +765,22 @@ html, body {
 }
 
 .wine-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 13px;
   font-weight: 600;
   color: #7B1E32;
   letter-spacing: 0.4px;
   margin-top: 2px;
+}
+
+.country-flag {
+  width: 17px;
+  height: 11.5px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 .wine-note {
@@ -787,10 +798,16 @@ html, body {
   letter-spacing: 0.3px;
 }
 
+.whisky-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .highball-tag-wrap {
   display: flex;
   justify-content: center;
-  margin-top: -2px;
+  margin-top: 0;
   margin-bottom: 14px;
 }
 
@@ -807,6 +824,7 @@ html, body {
 }
 
 .whisky-grid {
+  width: 100%;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -836,6 +854,10 @@ html, body {
 }
 
 .whisky-meta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   font-size: 12.5px;
   font-weight: 500;
   color: #856B5B;
@@ -843,14 +865,14 @@ html, body {
 }
 
 .drinks-badge {
-  margin-top: 8px;
-  margin-bottom: 14px;
-  padding: 12px 26px;
-  border-radius: 22px;
-  font-size: 14px;
-  line-height: 1.6;
+  margin-top: 2px;
+  margin-bottom: 12px;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-size: 13.5px;
+  line-height: 1.58;
   white-space: normal;
-  max-width: 500px;
+  max-width: 470px;
 }
 
 /* 하단 감사 문구 */
@@ -900,6 +922,13 @@ body.is-opened .floating-nav {
 body.is-capture .floating-nav,
 body.is-capture .next-page-pill {
   display: none;
+}
+
+body.is-capture *,
+body.is-capture *::before,
+body.is-capture *::after {
+  animation: none !important;
+  transition: none !important;
 }
 
 .nav-btn {
@@ -1233,7 +1262,7 @@ body.is-capture .next-page-pill {
   <circle cx="55" cy="14" r="1.2" fill="#D4B062"/>
 </svg></div>
     <h2 class="menu-title drinks-title">Wine &amp; Whisky</h2>
-    <p class="menu-subtitle drinks-subtitle">12월 25일 · 오늘의 주류 리스트</p>
+    <p class="menu-subtitle drinks-subtitle">12월 25일 · 주류리스트</p>
     <div class="dot-divider" aria-hidden="true"><span class="dot" style="background-color: #8A2338;"></span><span class="dot" style="background-color: #4B7A57;"></span><span class="dot" style="background-color: #D4A84B;"></span><span class="dot" style="background-color: #C85D63;"></span><span class="dot" style="background-color: #7E9B76;"></span></div>
   </header>
 
@@ -1276,7 +1305,15 @@ body.is-capture .next-page-pill {
   <circle cx="26.4" cy="39.8" r="0.6" fill="#FFFDF8"/>
   <!-- 라벨 하단 와인빛 포인트 라인 -->
   <line x1="25" y1="52" x2="39" y2="52" stroke="#8A2438" stroke-width="1.3" stroke-linecap="round"/>
-</svg></div><div class="wine-info"><div class="wine-name">수수마니엘로</div><div class="wine-meta">이탈리아 · 15도</div><div class="wine-note">자두, 블랙베리의 과실향</div><div class="wine-pairing">페어링 · 육류요리, 치즈</div></div></li><li class="wine-item"><div class="bottle-icon wine-bottle-icon"><svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-label="다빈치 산지오베제 아파시멘토 병 일러스트">
+</svg></div><div class="wine-info"><div class="wine-name">수수마니엘로</div><div class="wine-meta"><svg class="country-flag" viewBox="0 0 18 12" xmlns="http://www.w3.org/2000/svg" aria-label="이탈리아 국기">
+  <defs><clipPath id="clipIt"><rect width="18" height="12" rx="1.8"/></clipPath></defs>
+  <g clip-path="url(#clipIt)">
+    <rect x="0" y="0" width="6" height="12" fill="#2E7D48"/>
+    <rect x="6" y="0" width="6" height="12" fill="#FFFFFF"/>
+    <rect x="12" y="0" width="6" height="12" fill="#C9333E"/>
+  </g>
+  <rect x="0.35" y="0.35" width="17.3" height="11.3" rx="1.6" fill="none" stroke="rgba(74,52,38,0.22)" stroke-width="0.7"/>
+</svg><span>이탈리아 · 15도</span></div><div class="wine-note">자두, 블랙베리의 과실향</div><div class="wine-pairing">페어링 · 육류요리, 치즈</div></div></li><li class="wine-item"><div class="bottle-icon wine-bottle-icon"><svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-label="다빈치 산지오베제 아파시멘토 병 일러스트">
   <ellipse cx="32" cy="66.5" rx="15" ry="3" fill="#EAE0CE"/>
   <!-- 클래식 다크 와인병 몸체 -->
   <path d="M27.5 6 L36.5 6 L36.5 19 C36.5 22.8 43.8 25.5 43.8 32 L43.8 62 C43.8 64.5 42 66 39 66 L25 66 C22 66 20.2 64.5 20.2 62 L20.2 32 C20.2 25.5 27.5 22.8 27.5 19 Z"
@@ -1299,15 +1336,24 @@ body.is-capture .next-page-pill {
   <line x1="24.5" y1="34.2" x2="33" y2="34.2" stroke="#5A3E2E" stroke-width="1.1" stroke-linecap="round"/>
   <rect x="23.5" y="47.2" width="17" height="3.2" rx="0.8" fill="#8C2436"/>
   <line x1="26" y1="53" x2="38" y2="53" stroke="#9B7E5C" stroke-width="1.1" stroke-linecap="round"/>
-</svg></div><div class="wine-info"><div class="wine-name">칸티네 레오나르도 다빈치 로마냐 산지오베제 아파시멘토</div><div class="wine-meta">이탈리아 · 14.5도</div><div class="wine-note">자두, 블랙베리의 진한 과실향, 오크 숙성의 바닐라 향</div><div class="wine-pairing">페어링 · 육류요리, 파스타</div></div></li></ul>
+</svg></div><div class="wine-info"><div class="wine-name">칸티네 레오나르도 다빈치 로마냐 산지오베제 아파시멘토</div><div class="wine-meta"><svg class="country-flag" viewBox="0 0 18 12" xmlns="http://www.w3.org/2000/svg" aria-label="이탈리아 국기">
+  <defs><clipPath id="clipIt"><rect width="18" height="12" rx="1.8"/></clipPath></defs>
+  <g clip-path="url(#clipIt)">
+    <rect x="0" y="0" width="6" height="12" fill="#2E7D48"/>
+    <rect x="6" y="0" width="6" height="12" fill="#FFFFFF"/>
+    <rect x="12" y="0" width="6" height="12" fill="#C9333E"/>
+  </g>
+  <rect x="0.35" y="0.35" width="17.3" height="11.3" rx="1.6" fill="none" stroke="rgba(74,52,38,0.22)" stroke-width="0.7"/>
+</svg><span>이탈리아 · 14.5도</span></div><div class="wine-note">자두, 블랙베리의 진한 과실향, 오크 숙성의 바닐라 향</div><div class="wine-pairing">페어링 · 육류요리, 파스타</div></div></li></ul>
     </div>
 
-    <div class="drinks-section">
+    <div class="drinks-section whisky-section">
       <div class="section-heading drinks-heading">
         <span class="section-line"></span>
         <span class="section-title">WHISKY</span>
         <span class="section-line"></span>
       </div>
+      <div class="special-badge drinks-badge">✦ 위스키는 아껴둔 소량이라 한두 잔씩 맛보기로!<br />더 드실 술은 꼭 직접 사 와 주세요! ✦</div>
       <div class="highball-tag-wrap">
         <span class="highball-tag">하이볼 가능 · 탄산수 / 진저에일</span>
       </div>
@@ -1331,7 +1377,26 @@ body.is-capture .next-page-pill {
   <line x1="26" y1="41.8" x2="38" y2="41.8" stroke="#7A5F4D" stroke-width="1" stroke-linecap="round"/>
   <text x="32" y="53" text-anchor="middle" font-family="Georgia, serif"
         font-size="11.5" font-weight="700" fill="#A6222B">46</text>
-</svg></div><div class="whisky-name">메이커스마크 46</div><div class="whisky-meta">미국 · 47도</div></li><li class="whisky-card"><div class="bottle-icon whisky-bottle-icon"><svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-label="히비키 하모니 병 일러스트">
+</svg></div><div class="whisky-name">메이커스마크 46</div><div class="whisky-meta"><svg class="country-flag" viewBox="0 0 18 12" xmlns="http://www.w3.org/2000/svg" aria-label="미국 국기">
+  <defs><clipPath id="clipUs"><rect width="18" height="12" rx="1.8"/></clipPath></defs>
+  <g clip-path="url(#clipUs)">
+    <rect width="18" height="12" fill="#FFFFFF"/>
+    <rect y="0" width="18" height="1.7" fill="#B82B38"/>
+    <rect y="3.4" width="18" height="1.7" fill="#B82B38"/>
+    <rect y="6.8" width="18" height="1.7" fill="#B82B38"/>
+    <rect y="10.2" width="18" height="1.8" fill="#B82B38"/>
+    <rect width="8.4" height="6.8" fill="#223C70"/>
+    <circle cx="2.2" cy="2" r="0.65" fill="#FFFFFF"/>
+    <circle cx="4.2" cy="2" r="0.65" fill="#FFFFFF"/>
+    <circle cx="6.2" cy="2" r="0.65" fill="#FFFFFF"/>
+    <circle cx="3.2" cy="3.6" r="0.65" fill="#FFFFFF"/>
+    <circle cx="5.2" cy="3.6" r="0.65" fill="#FFFFFF"/>
+    <circle cx="2.2" cy="5.2" r="0.65" fill="#FFFFFF"/>
+    <circle cx="4.2" cy="5.2" r="0.65" fill="#FFFFFF"/>
+    <circle cx="6.2" cy="5.2" r="0.65" fill="#FFFFFF"/>
+  </g>
+  <rect x="0.35" y="0.35" width="17.3" height="11.3" rx="1.6" fill="none" stroke="rgba(74,52,38,0.22)" stroke-width="0.7"/>
+</svg><span>미국 · 47도</span></div></li><li class="whisky-card"><div class="bottle-icon whisky-bottle-icon"><svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-label="히비키 하모니 병 일러스트">
   <ellipse cx="32" cy="66.5" rx="17.5" ry="3" fill="#EAE0CE"/>
   <!-- 투명 크리스탈 유리 마개 -->
   <rect x="26.5" y="7" width="11" height="8" rx="2.4"
@@ -1358,7 +1423,11 @@ body.is-capture .next-page-pill {
   <text x="32" y="48.5" text-anchor="middle" font-family="serif"
         font-size="13.5" font-weight="700" fill="#2A221F">響</text>
   <line x1="25.5" y1="51.8" x2="38.5" y2="51.8" stroke="#C8A252" stroke-width="1"/>
-</svg></div><div class="whisky-name">히비키 하모니</div><div class="whisky-meta">일본 · 43도</div></li><li class="whisky-card"><div class="bottle-icon whisky-bottle-icon"><svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-label="글렌피딕 15년 병 일러스트">
+</svg></div><div class="whisky-name">히비키 하모니</div><div class="whisky-meta"><svg class="country-flag" viewBox="0 0 18 12" xmlns="http://www.w3.org/2000/svg" aria-label="일본 국기">
+  <rect width="18" height="12" rx="1.8" fill="#FFFFFF"/>
+  <circle cx="9" cy="6" r="3.4" fill="#C92836"/>
+  <rect x="0.35" y="0.35" width="17.3" height="11.3" rx="1.6" fill="none" stroke="rgba(74,52,38,0.22)" stroke-width="0.7"/>
+</svg><span>일본 · 43도</span></div></li><li class="whisky-card"><div class="bottle-icon whisky-bottle-icon"><svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-label="글렌피딕 15년 병 일러스트">
   <ellipse cx="32" cy="66.5" rx="15.5" ry="3" fill="#EAE0CE"/>
   <!-- 짙은 앰버 삼각 기둥형 유리병 -->
   <path d="M27.5 6.5 L36.5 6.5 L36.5 19.5 C36.5 23 44.5 25.5 44.5 31.5 L44.5 62 C44.5 64.5 42.5 66 39.5 66 L24.5 66 C21.5 66 19.5 64.5 19.5 62 L19.5 31.5 C19.5 25.5 27.5 23 27.5 19.5 Z"
@@ -1381,11 +1450,17 @@ body.is-capture .next-page-pill {
   <!-- 15 숫자 포인트 -->
   <text x="32" y="53.2" text-anchor="middle" font-family="Georgia, serif"
         font-size="11" font-weight="700" fill="#FCF4DE">15</text>
-</svg></div><div class="whisky-name">글렌피딕 15년</div><div class="whisky-meta">스코틀랜드 · 40도</div></li></ul>
+</svg></div><div class="whisky-name">글렌피딕 15년</div><div class="whisky-meta"><svg class="country-flag" viewBox="0 0 18 12" xmlns="http://www.w3.org/2000/svg" aria-label="스코틀랜드 국기">
+  <defs><clipPath id="clipSc"><rect width="18" height="12" rx="1.8"/></clipPath></defs>
+  <g clip-path="url(#clipSc)">
+    <rect width="18" height="12" fill="#1F5AA6"/>
+    <line x1="-1" y1="-0.7" x2="19" y2="12.7" stroke="#FFFFFF" stroke-width="2.2"/>
+    <line x1="19" y1="-0.7" x2="-1" y2="12.7" stroke="#FFFFFF" stroke-width="2.2"/>
+  </g>
+  <rect x="0.35" y="0.35" width="17.3" height="11.3" rx="1.6" fill="none" stroke="rgba(74,52,38,0.22)" stroke-width="0.7"/>
+</svg><span>스코틀랜드 · 40도</span></div></li></ul>
     </div>
   </div>
-
-  <div class="special-badge drinks-badge">✦ 위스키는 아껴둔 소량이라 한두 잔씩 맛보기로!<br />더 드실 술은 꼭 직접 사 와 주세요! ✦</div>
 
   <footer class="card-footer">
     <div class="footer-divider" aria-hidden="true"></div>
@@ -1830,7 +1905,7 @@ body.is-capture .next-page-pill {
     <div class="footer-divider" aria-hidden="true"></div>
     <p class="footer-text">함께해 주셔서 감사합니다</p>
   </footer>
-  <div class="page-curl-hint" aria-hidden="true"></div><span class="next-page-pill" aria-hidden="true">주류 리스트 →</span>
+  <div class="page-curl-hint" aria-hidden="true"></div><span class="next-page-pill" aria-hidden="true">주류리스트 →</span>
 </main>
             <div class="flip-cast-shadow" data-shadow="0" aria-hidden="true"></div>
           </div>
@@ -2292,7 +2367,7 @@ body.is-capture .next-page-pill {
 
     <div class="floating-nav" aria-label="페이지 이동">
       <button type="button" class="nav-btn is-hidden" id="prevPageBtn">← 이전</button>
-      <button type="button" class="nav-btn is-primary is-hidden" id="nextPageBtn">주류 리스트 →</button>
+      <button type="button" class="nav-btn is-primary is-hidden" id="nextPageBtn">주류리스트 →</button>
       <button type="button" class="nav-btn is-hidden" id="resetCoverBtn">↺ 표지 다시 보기</button>
     </div>
   </div>
@@ -2339,7 +2414,7 @@ body.is-capture .next-page-pill {
     prevBtn.classList.toggle("is-hidden", currentPage === 0);
     prevBtn.textContent = currentPage === 1 ? "← 표지" : "← 음식 메뉴";
     nextBtn.classList.toggle("is-hidden", currentPage >= MAX_PAGE);
-    nextBtn.textContent = "주류 리스트 →";
+    nextBtn.textContent = "주류리스트 →";
     coverBtn.classList.toggle("is-hidden", currentPage < MAX_PAGE);
   }
 

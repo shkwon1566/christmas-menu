@@ -765,11 +765,22 @@ html, body {
 }
 
 .wine-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 13px;
   font-weight: 600;
   color: #7B1E32;
   letter-spacing: 0.4px;
   margin-top: 2px;
+}
+
+.country-flag {
+  width: 17px;
+  height: 11.5px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 .wine-note {
@@ -787,10 +798,16 @@ html, body {
   letter-spacing: 0.3px;
 }
 
+.whisky-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .highball-tag-wrap {
   display: flex;
   justify-content: center;
-  margin-top: -2px;
+  margin-top: 0;
   margin-bottom: 14px;
 }
 
@@ -807,6 +824,7 @@ html, body {
 }
 
 .whisky-grid {
+  width: 100%;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -836,6 +854,10 @@ html, body {
 }
 
 .whisky-meta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   font-size: 12.5px;
   font-weight: 500;
   color: #856B5B;
@@ -843,14 +865,14 @@ html, body {
 }
 
 .drinks-badge {
-  margin-top: 8px;
-  margin-bottom: 14px;
-  padding: 12px 26px;
-  border-radius: 22px;
-  font-size: 14px;
-  line-height: 1.6;
+  margin-top: 2px;
+  margin-bottom: 12px;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-size: 13.5px;
+  line-height: 1.58;
   white-space: normal;
-  max-width: 500px;
+  max-width: 470px;
 }
 
 /* 하단 감사 문구 */
@@ -900,6 +922,13 @@ body.is-opened .floating-nav {
 body.is-capture .floating-nav,
 body.is-capture .next-page-pill {
   display: none;
+}
+
+body.is-capture *,
+body.is-capture *::before,
+body.is-capture *::after {
+  animation: none !important;
+  transition: none !important;
 }
 
 .nav-btn {
@@ -1831,7 +1860,7 @@ body.is-capture .next-page-pill {
 
     <div class="floating-nav" aria-label="페이지 이동">
       <button type="button" class="nav-btn is-hidden" id="prevPageBtn">← 이전</button>
-      <button type="button" class="nav-btn is-primary is-hidden" id="nextPageBtn">주류 리스트 →</button>
+      <button type="button" class="nav-btn is-primary is-hidden" id="nextPageBtn">주류리스트 →</button>
       <button type="button" class="nav-btn is-hidden" id="resetCoverBtn">↺ 표지 다시 보기</button>
     </div>
   </div>
@@ -1878,7 +1907,7 @@ body.is-capture .next-page-pill {
     prevBtn.classList.toggle("is-hidden", currentPage === 0);
     prevBtn.textContent = currentPage === 1 ? "← 표지" : "← 음식 메뉴";
     nextBtn.classList.toggle("is-hidden", currentPage >= MAX_PAGE);
-    nextBtn.textContent = "주류 리스트 →";
+    nextBtn.textContent = "주류리스트 →";
     coverBtn.classList.toggle("is-hidden", currentPage < MAX_PAGE);
   }
 
