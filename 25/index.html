@@ -245,7 +245,7 @@ html, body {
 
 /* 표지 앞면 구성 */
 .cover-surface {
-  padding: 64px 56px 56px;
+  padding: 56px 56px 50px;
   justify-content: center;
   background: linear-gradient(175deg, #FEFDF9 0%, #FBF6EC 58%, #F6EEE0 100%);
 }
@@ -282,25 +282,30 @@ html, body {
   font-weight: 600;
   letter-spacing: 4.5px;
   color: #C5A052;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .cover-date {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
   letter-spacing: 3.2px;
   color: #856B5B;
-  margin-bottom: 26px;
+  margin-bottom: 20px;
 }
 
 .cover-wreath-box {
   position: relative;
-  width: 188px;
-  height: 188px;
+  width: 164px;
+  height: 164px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 26px;
+  margin-bottom: 20px;
+}
+
+.cover-wreath-box > svg {
+  width: 164px;
+  height: 164px;
 }
 
 .cover-tree-center {
@@ -308,30 +313,45 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: scale(1.38);
+  transform: scale(1.22);
 }
 
 .cover-title {
   font-family: "Dancing Script", "CuteHandwritingLocal", "Segoe Script", cursive;
-  font-size: 52px;
+  font-size: 50px;
   font-weight: 700;
   color: #7B1E32;
   line-height: 1.18;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .cover-subtitle {
-  font-size: 17.5px;
+  font-size: 17px;
   font-weight: 500;
   color: #856B5B;
   letter-spacing: 1px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+}
+
+.cover-message {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.5px;
+  color: #5A4132;
 }
 
 .wax-seal-wrap {
-  margin-top: 24px;
-  margin-bottom: 18px;
+  margin-top: 18px;
+  margin-bottom: 16px;
   animation: sealPulse 2.8s ease-in-out infinite;
+}
+
+.wax-seal-wrap svg {
+  width: 84px;
+  height: 84px;
 }
 
 @keyframes sealPulse {
@@ -1477,6 +1497,8 @@ body.is-capture .floating-action {
       <h1 class="cover-title">Christmas Wine Night</h1>
       <p class="cover-subtitle">12월 25일 · 크리스마스 와인 파티</p>
       <div class="dot-divider" aria-hidden="true"><span class="dot" style="background-color: #8A2338;"></span><span class="dot" style="background-color: #4B7A57;"></span><span class="dot" style="background-color: #D4A84B;"></span><span class="dot" style="background-color: #C85D63;"></span><span class="dot" style="background-color: #7E9B76;"></span></div>
+
+      <p class="cover-message">저녁은 든든히 드셨나요?<br />이제 가볍게 와인 한 잔,<br />우리의 크리스마스 밤을 함께해요.</p>
 
       <div class="wax-seal-wrap"><svg viewBox="0 0 116 116" width="94" height="94" xmlns="http://www.w3.org/2000/svg"
      aria-label="와인색 왁스 씰 도장">
