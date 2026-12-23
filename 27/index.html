@@ -620,7 +620,7 @@ html, body {
 /* 25일 스페셜 배지 */
 .special-badge {
   position: relative;
-  margin-top: 6px;
+  margin-top: 32px;
   margin-bottom: 20px;
   padding: 13px 26px;
   background: linear-gradient(135deg, #7B1E32 0%, #631626 100%);
@@ -639,12 +639,12 @@ html, body {
 
 .badge-lobster-icon {
   position: absolute;
-  right: -18px;
-  top: -26px;
-  width: 52px;
-  height: 52px;
-  transform: rotate(8deg);
-  filter: drop-shadow(0 3px 6px rgba(74, 34, 24, 0.22));
+  left: 50%;
+  top: -48px;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 50px;
+  filter: drop-shadow(0 3px 5px rgba(90, 52, 32, 0.14));
   pointer-events: none;
 }
 
@@ -652,6 +652,21 @@ html, body {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.lobster-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkleTwinkle 2.4s ease-in-out infinite;
+}
+
+.lobster-sparkle-delay {
+  animation-delay: 1.2s;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.18); }
 }
 
 /* 하단 감사 문구 */
