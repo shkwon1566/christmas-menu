@@ -56,7 +56,6 @@ html, body {
   overflow: hidden;
 }
 
-/* 720x1040 원본 비율 유지 스케일링 스테이지 */
 .stage-scaler {
   width: 720px;
   height: 1040px;
@@ -67,7 +66,6 @@ html, body {
   flex-shrink: 0;
 }
 
-/* 3D 책장 무대 */
 .book-scene {
   width: 668px;
   height: 988px;
@@ -76,7 +74,6 @@ html, body {
   cursor: pointer;
 }
 
-/* 뒤쪽 겹쳐진 종이 두께감 */
 .paper-stack {
   position: absolute;
   inset: 0;
@@ -91,7 +88,6 @@ html, body {
   pointer-events: none;
 }
 
-/* 공통 카드 표면 */
 .card-surface {
   position: relative;
   width: 668px;
@@ -132,7 +128,6 @@ html, body {
   z-index: 1;
 }
 
-/* 모서리 보태니컬 장식 */
 .botanical {
   position: absolute;
   width: 92px;
@@ -151,7 +146,6 @@ html, body {
 .botanical-bl { bottom: 8px; left: 8px; transform: scaleY(-1); opacity: 0.72; width: 74px; height: 74px; }
 .botanical-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
 
-/* 안쪽 페이지(메뉴판) 레이어 */
 .inside-layer {
   position: absolute;
   inset: 0;
@@ -179,43 +173,41 @@ html, body {
   z-index: 5;
 }
 
-/* 표지가 넘어갈 때 안쪽 페이지 위로 드리워지는 동적 그림자 */
 .flip-cast-shadow {
   position: absolute;
   inset: 0;
   border-radius: 26px;
-  background: linear-gradient(90deg, rgba(66, 42, 24, 0.36) 0%, rgba(66, 42, 24, 0.12) 45%, transparent 100%);
-  opacity: 0.45;
+  background: linear-gradient(90deg, rgba(66, 42, 24, 0.34) 0%, rgba(66, 42, 24, 0.10) 45%, transparent 100%);
+  opacity: 0.42;
   transition: opacity 1.05s cubic-bezier(0.28, 0.84, 0.42, 1);
   pointer-events: none;
   z-index: 7;
 }
 
-.book-scene.is-open .flip-cast-shadow {
-  opacity: 0;
-}
-
-/* 3D 회전하는 표지 리프 */
-.cover-leaf {
+/* 3D 회전하는 개별 책장(Leaf) */
+.book-leaf {
   position: absolute;
   inset: 0;
-  z-index: 3;
   transform-origin: left center;
   transform-style: preserve-3d;
   transform: rotateY(0deg);
-  transition: transform 1.1s cubic-bezier(0.26, 0.82, 0.36, 1);
+  transition: transform 1.08s cubic-bezier(0.26, 0.82, 0.36, 1);
   will-change: transform;
 }
 
-.book-scene.is-dragging .cover-leaf {
-  transition: none;
-}
-
-.book-scene.is-open .cover-leaf {
+.book-leaf.is-flipped {
   transform: rotateY(-172deg);
 }
 
-.cover-face {
+.book-leaf[data-leaf="1"].is-flipped {
+  transform: rotateY(-170deg);
+}
+
+.book-scene.is-dragging .book-leaf {
+  transition: none;
+}
+
+.leaf-face {
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
@@ -223,11 +215,11 @@ html, body {
   border-radius: 26px;
 }
 
-.cover-front {
+.leaf-front {
   box-shadow: 0 12px 30px rgba(74, 48, 28, 0.14);
 }
 
-.cover-back {
+.leaf-back {
   transform: rotateY(180deg);
 }
 
@@ -243,7 +235,7 @@ html, body {
   opacity: 0.45;
 }
 
-/* 표지 앞면 구성 */
+/* 표지 앞면 */
 .cover-surface {
   padding: 56px 56px 50px;
   justify-content: center;
@@ -383,7 +375,6 @@ html, body {
   50% { transform: translateX(4px); }
 }
 
-/* 오른쪽 아래 미세한 페이지 말림 힌트 */
 .page-curl-hint {
   position: absolute;
   right: 0;
@@ -409,9 +400,27 @@ html, body {
   50% { transform: scale(1.12); opacity: 1; }
 }
 
-/* 안쪽 메뉴판 헤더·본문·푸터 (기존 검증된 레이아웃 유지) */
+.next-page-pill {
+  position: absolute;
+  right: 40px;
+  bottom: 34px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #7B1E32;
+  letter-spacing: 0.6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 160, 82, 0.5);
+  background: rgba(252, 249, 242, 0.86);
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+/* 안쪽 메뉴판 공통 */
 .card-header,
 .card-body,
+.drinks-body,
 .special-badge,
 .card-footer {
   position: relative;
@@ -669,6 +678,181 @@ html, body {
   50% { opacity: 1; transform: scale(1.18); }
 }
 
+/* 25일 뒷페이지: Wine & Whisky 주류 리스트 */
+.drinks-surface {
+  padding: 34px 48px 34px;
+}
+
+.drinks-tree svg {
+  width: 50px;
+  height: 54px;
+}
+
+.drinks-title {
+  font-size: 44px;
+  margin-bottom: 4px;
+}
+
+.drinks-subtitle {
+  font-size: 15.5px;
+  margin-bottom: 12px;
+}
+
+.drinks-body {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 4px 0;
+}
+
+.drinks-section {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.drinks-heading {
+  margin-bottom: 12px;
+}
+
+.wine-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.wine-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 8px;
+}
+
+.bottle-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottle-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wine-bottle-icon {
+  width: 60px;
+  height: 68px;
+}
+
+.wine-info {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+}
+
+.wine-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #4A3426;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.wine-meta {
+  font-size: 13px;
+  font-weight: 600;
+  color: #7B1E32;
+  letter-spacing: 0.4px;
+  margin-top: 2px;
+}
+
+.wine-note {
+  font-size: 13.5px;
+  color: #5A4132;
+  line-height: 1.48;
+  margin-top: 3px;
+  word-break: keep-all;
+}
+
+.wine-pairing {
+  font-size: 12.5px;
+  color: #856B5B;
+  margin-top: 2px;
+  letter-spacing: 0.3px;
+}
+
+.highball-tag-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: -2px;
+  margin-bottom: 14px;
+}
+
+.highball-tag {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 160, 82, 0.58);
+  background: rgba(252, 249, 242, 0.85);
+  font-size: 13px;
+  font-weight: 500;
+  color: #4A3426;
+  letter-spacing: 0.5px;
+}
+
+.whisky-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 0 6px;
+}
+
+.whisky-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.whisky-bottle-icon {
+  width: 64px;
+  height: 72px;
+  margin-bottom: 6px;
+}
+
+.whisky-name {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #4A3426;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.whisky-meta {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #856B5B;
+  margin-top: 3px;
+}
+
+.drinks-badge {
+  margin-top: 8px;
+  margin-bottom: 14px;
+  padding: 12px 26px;
+  border-radius: 22px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: normal;
+  max-width: 500px;
+}
+
 /* 하단 감사 문구 */
 .card-footer {
   width: 100%;
@@ -692,36 +876,53 @@ html, body {
   letter-spacing: 1.4px;
 }
 
-/* 하단 플로팅 다시보기 버튼 (펼친 상태에서만 표시) */
-.floating-action {
+/* 하단 플로팅 페이지 네비게이션 */
+.floating-nav {
   position: fixed;
   bottom: 16px;
   left: 50%;
   transform: translateX(-50%) translateY(16px);
   z-index: 30;
-  border: 1px solid rgba(197, 160, 82, 0.65);
-  background: rgba(252, 249, 242, 0.92);
-  color: #7B1E32;
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 500;
-  letter-spacing: 0.8px;
-  padding: 8px 18px;
-  border-radius: 999px;
-  box-shadow: 0 6px 18px rgba(74, 52, 38, 0.14);
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-body.is-opened .floating-action {
+body.is-opened .floating-nav {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
   pointer-events: auto;
 }
 
-body.is-capture .floating-action {
+body.is-capture .floating-nav,
+body.is-capture .next-page-pill {
+  display: none;
+}
+
+.nav-btn {
+  border: 1px solid rgba(197, 160, 82, 0.65);
+  background: rgba(252, 249, 242, 0.94);
+  color: #7B1E32;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(74, 52, 38, 0.14);
+  cursor: pointer;
+}
+
+.nav-btn.is-primary {
+  background: linear-gradient(135deg, #7B1E32 0%, #631626 100%);
+  color: #FCF6E8;
+  border-color: #C5A052;
+}
+
+.nav-btn.is-hidden {
   display: none;
 }</style>
 </head>
@@ -731,7 +932,6 @@ body.is-capture .floating-action {
       <div class="book-scene" id="bookScene" role="button" tabindex="0"
            aria-label="초대장 책장 넘기기" aria-expanded="false">
         <div class="paper-stack" aria-hidden="true"></div>
-
         <div class="inside-layer">
           <main class="card-surface inside-surface card-compact">
   <svg class="paper-texture" viewBox="0 0 720 1040" preserveAspectRatio="none"
@@ -750,13 +950,10 @@ body.is-capture .floating-action {
 </svg>
   <svg class="classic-frame" viewBox="0 0 668 988" preserveAspectRatio="none"
      xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- 바깥 골드 노치 프레임 -->
   <path d="M 38 14 L 630 14 A 24 24 0 0 0 654 38 L 654 950 A 24 24 0 0 0 630 974 L 38 974 A 24 24 0 0 0 14 950 L 14 38 A 24 24 0 0 0 38 14 Z"
         fill="none" stroke="#C5A052" stroke-width="2.2"/>
-  <!-- 안쪽 샴페인 골드 노치 프레임 -->
   <path d="M 43 22 L 625 22 A 21 21 0 0 0 646 43 L 646 945 A 21 21 0 0 0 625 966 L 43 966 A 21 21 0 0 0 22 945 L 22 43 A 21 21 0 0 0 43 22 Z"
         fill="none" stroke="#DFC380" stroke-width="1.15"/>
-  <!-- 네 귀퉁이 작은 골드 다이아몬드 장식 -->
   <g fill="#C5A052">
     <path d="M 27 21 L 29.5 27 L 27 33 L 24.5 27 Z"/>
     <path d="M 641 21 L 643.5 27 L 641 33 L 638.5 27 Z"/>
@@ -865,10 +1062,8 @@ body.is-capture .floating-action {
   </g>
 </svg>
   <div class="botanical botanical-tl"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- 부드러운 솔가지 줄기 -->
   <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
   <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- 작은 솔잎 결 -->
   <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
     <line x1="34" y1="15" x2="41" y2="8"/>
     <line x1="48" y1="15" x2="55" y2="9"/>
@@ -881,29 +1076,23 @@ body.is-capture .floating-action {
     <line x1="16" y1="44" x2="23" y2="49"/>
     <line x1="14" y1="58" x2="21" y2="63"/>
   </g>
-  <!-- 골드 장식 잔잎 -->
   <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
         fill="#DEC078" opacity="0.72"/>
-  <!-- 호랑가시나무(홀리) 잎 2장 -->
   <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
         fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
   <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
         fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
-  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
   <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
-  <!-- 베리 하이라이트 -->
   <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
   <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
   <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
 </svg></div><div class="botanical botanical-tr"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- 부드러운 솔가지 줄기 -->
   <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
   <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- 작은 솔잎 결 -->
   <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
     <line x1="34" y1="15" x2="41" y2="8"/>
     <line x1="48" y1="15" x2="55" y2="9"/>
@@ -916,29 +1105,23 @@ body.is-capture .floating-action {
     <line x1="16" y1="44" x2="23" y2="49"/>
     <line x1="14" y1="58" x2="21" y2="63"/>
   </g>
-  <!-- 골드 장식 잔잎 -->
   <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
         fill="#DEC078" opacity="0.72"/>
-  <!-- 호랑가시나무(홀리) 잎 2장 -->
   <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
         fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
   <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
         fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
-  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
   <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
-  <!-- 베리 하이라이트 -->
   <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
   <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
   <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
 </svg></div><div class="botanical botanical-bl"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- 부드러운 솔가지 줄기 -->
   <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
   <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- 작은 솔잎 결 -->
   <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
     <line x1="34" y1="15" x2="41" y2="8"/>
     <line x1="48" y1="15" x2="55" y2="9"/>
@@ -951,29 +1134,23 @@ body.is-capture .floating-action {
     <line x1="16" y1="44" x2="23" y2="49"/>
     <line x1="14" y1="58" x2="21" y2="63"/>
   </g>
-  <!-- 골드 장식 잔잎 -->
   <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
         fill="#DEC078" opacity="0.72"/>
-  <!-- 호랑가시나무(홀리) 잎 2장 -->
   <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
         fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
   <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
         fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
-  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
   <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
-  <!-- 베리 하이라이트 -->
   <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
   <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
   <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
 </svg></div><div class="botanical botanical-br"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- 부드러운 솔가지 줄기 -->
   <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
   <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- 작은 솔잎 결 -->
   <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
     <line x1="34" y1="15" x2="41" y2="8"/>
     <line x1="48" y1="15" x2="55" y2="9"/>
@@ -986,21 +1163,17 @@ body.is-capture .floating-action {
     <line x1="16" y1="44" x2="23" y2="49"/>
     <line x1="14" y1="58" x2="21" y2="63"/>
   </g>
-  <!-- 골드 장식 잔잎 -->
   <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
         fill="#DEC078" opacity="0.72"/>
-  <!-- 호랑가시나무(홀리) 잎 2장 -->
   <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
         fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
   <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
         fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
-  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
   <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
-  <!-- 베리 하이라이트 -->
   <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
   <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
   <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
@@ -1229,12 +1402,12 @@ body.is-capture .floating-action {
     <div class="footer-divider" aria-hidden="true"></div>
     <p class="footer-text">함께해 주셔서 감사합니다</p>
   </footer>
+  
 </main>
-          <div class="flip-cast-shadow" id="flipCastShadow" aria-hidden="true"></div>
+          <div class="flip-cast-shadow" data-shadow="0" aria-hidden="true"></div>
         </div>
-
-        <div class="cover-leaf" id="coverLeaf">
-          <div class="cover-face cover-front">
+        <div class="book-leaf cover-leaf" data-leaf="0" style="z-index: 12;">
+          <div class="leaf-face leaf-front">
   <div class="card-surface cover-surface">
     <svg class="paper-texture" viewBox="0 0 720 1040" preserveAspectRatio="none"
      xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1252,13 +1425,10 @@ body.is-capture .floating-action {
 </svg>
     <svg class="classic-frame" viewBox="0 0 668 988" preserveAspectRatio="none"
      xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- 바깥 골드 노치 프레임 -->
   <path d="M 38 14 L 630 14 A 24 24 0 0 0 654 38 L 654 950 A 24 24 0 0 0 630 974 L 38 974 A 24 24 0 0 0 14 950 L 14 38 A 24 24 0 0 0 38 14 Z"
         fill="none" stroke="#C5A052" stroke-width="2.2"/>
-  <!-- 안쪽 샴페인 골드 노치 프레임 -->
   <path d="M 43 22 L 625 22 A 21 21 0 0 0 646 43 L 646 945 A 21 21 0 0 0 625 966 L 43 966 A 21 21 0 0 0 22 945 L 22 43 A 21 21 0 0 0 43 22 Z"
         fill="none" stroke="#DFC380" stroke-width="1.15"/>
-  <!-- 네 귀퉁이 작은 골드 다이아몬드 장식 -->
   <g fill="#C5A052">
     <path d="M 27 21 L 29.5 27 L 27 33 L 24.5 27 Z"/>
     <path d="M 641 21 L 643.5 27 L 641 33 L 638.5 27 Z"/>
@@ -1367,10 +1537,8 @@ body.is-capture .floating-action {
   </g>
 </svg>
     <div class="botanical botanical-tl"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- 부드러운 솔가지 줄기 -->
   <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
   <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- 작은 솔잎 결 -->
   <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
     <line x1="34" y1="15" x2="41" y2="8"/>
     <line x1="48" y1="15" x2="55" y2="9"/>
@@ -1383,29 +1551,23 @@ body.is-capture .floating-action {
     <line x1="16" y1="44" x2="23" y2="49"/>
     <line x1="14" y1="58" x2="21" y2="63"/>
   </g>
-  <!-- 골드 장식 잔잎 -->
   <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
         fill="#DEC078" opacity="0.72"/>
-  <!-- 호랑가시나무(홀리) 잎 2장 -->
   <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
         fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
   <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
         fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
-  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
   <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
-  <!-- 베리 하이라이트 -->
   <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
   <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
   <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
 </svg></div><div class="botanical botanical-tr"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- 부드러운 솔가지 줄기 -->
   <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
   <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- 작은 솔잎 결 -->
   <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
     <line x1="34" y1="15" x2="41" y2="8"/>
     <line x1="48" y1="15" x2="55" y2="9"/>
@@ -1418,29 +1580,23 @@ body.is-capture .floating-action {
     <line x1="16" y1="44" x2="23" y2="49"/>
     <line x1="14" y1="58" x2="21" y2="63"/>
   </g>
-  <!-- 골드 장식 잔잎 -->
   <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
         fill="#DEC078" opacity="0.72"/>
-  <!-- 호랑가시나무(홀리) 잎 2장 -->
   <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
         fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
   <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
         fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
-  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
   <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
-  <!-- 베리 하이라이트 -->
   <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
   <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
   <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
 </svg></div><div class="botanical botanical-bl"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- 부드러운 솔가지 줄기 -->
   <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
   <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- 작은 솔잎 결 -->
   <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
     <line x1="34" y1="15" x2="41" y2="8"/>
     <line x1="48" y1="15" x2="55" y2="9"/>
@@ -1453,29 +1609,23 @@ body.is-capture .floating-action {
     <line x1="16" y1="44" x2="23" y2="49"/>
     <line x1="14" y1="58" x2="21" y2="63"/>
   </g>
-  <!-- 골드 장식 잔잎 -->
   <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
         fill="#DEC078" opacity="0.72"/>
-  <!-- 호랑가시나무(홀리) 잎 2장 -->
   <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
         fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
   <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
         fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
-  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
   <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
-  <!-- 베리 하이라이트 -->
   <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
   <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
   <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
 </svg></div><div class="botanical botanical-br"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- 부드러운 솔가지 줄기 -->
   <path d="M 14 14 Q 44 18 76 12" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
   <path d="M 14 14 Q 18 44 12 76" fill="none" stroke="#537955" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- 작은 솔잎 결 -->
   <g stroke="#6A9268" stroke-width="1.4" stroke-linecap="round">
     <line x1="34" y1="15" x2="41" y2="8"/>
     <line x1="48" y1="15" x2="55" y2="9"/>
@@ -1488,21 +1638,17 @@ body.is-capture .floating-action {
     <line x1="16" y1="44" x2="23" y2="49"/>
     <line x1="14" y1="58" x2="21" y2="63"/>
   </g>
-  <!-- 골드 장식 잔잎 -->
   <path d="M 22 22 C 30 19 37 22 41 29 C 33 31 26 28 22 22 Z"
         fill="#DEC078" opacity="0.72"/>
-  <!-- 호랑가시나무(홀리) 잎 2장 -->
   <path d="M 19 19 C 28 11 40 12 48 18 C 43 22 42 26 36 27 C 31 28 24 25 19 19 Z"
         fill="#44734E" stroke="#315238" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 22 19 L 42 19" stroke="#709E77" stroke-width="1" stroke-linecap="round"/>
   <path d="M 19 19 C 11 28 12 40 18 48 C 22 43 26 42 27 36 C 28 31 25 24 19 19 Z"
         fill="#396643" stroke="#2A4A31" stroke-width="1.3" stroke-linejoin="round"/>
   <path d="M 19 22 L 19 42" stroke="#68956E" stroke-width="1" stroke-linecap="round"/>
-  <!-- 와인 레드 크리스마스 베리 열매 3알 -->
   <circle cx="19" cy="19" r="4.6" fill="#8C2236" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="27" cy="22.5" r="4.1" fill="#A62B41" stroke="#5A1522" stroke-width="1.2"/>
   <circle cx="22.5" cy="27.5" r="4.1" fill="#9A263C" stroke="#5A1522" stroke-width="1.2"/>
-  <!-- 베리 하이라이트 -->
   <circle cx="17.6" cy="17.6" r="1.2" fill="#E8A9B4"/>
   <circle cx="25.8" cy="21.3" r="1.1" fill="#E8A9B4"/>
   <circle cx="21.3" cy="26.3" r="1.1" fill="#E8A9B4"/>
@@ -1519,7 +1665,6 @@ body.is-capture .floating-action {
   <circle cx="105" cy="105" r="84" fill="none" stroke="#D7B973" stroke-width="1.5" opacity="0.85"/>
   <circle cx="105" cy="105" r="76" fill="none" stroke="#C5A052" stroke-width="1.1"
           stroke-dasharray="4 4" opacity="0.72"/>
-  <!-- 리스 주변 작은 잎사귀와 베리 점 -->
   <g fill="#5A875E" opacity="0.75">
     <ellipse cx="105" cy="21" rx="7" ry="3.2" transform="rotate(-12 105 21)"/>
     <ellipse cx="147" cy="32" rx="7" ry="3.2" transform="rotate(24 147 32)"/>
@@ -1626,15 +1771,12 @@ body.is-capture .floating-action {
     </filter>
   </defs>
   <g filter="url(#sealShadow)">
-    <!-- 수제 밀랍 유기적 외곽 -->
     <path d="M 58 8 C 71 7 82 12 91 20 C 100 28 107 39 107 53 C 108 68 103 82 93 92 C 83 102 69 108 55 107 C 41 107 28 102 19 92 C 10 82 7 69 8 55 C 9 41 14 28 24 19 C 33 11 45 8 58 8 Z"
           fill="url(#waxOuterGrad)" stroke="#480E1B" stroke-width="1.4"/>
-    <!-- 안쪽 눌린 도장 테두리 -->
     <circle cx="58" cy="57.5" r="35.5" fill="url(#waxInnerGrad)"
             stroke="#B4475B" stroke-width="1.6" opacity="0.92"/>
     <circle cx="58" cy="57.5" r="31.5" fill="none"
             stroke="#DFBE74" stroke-width="1.2" stroke-dasharray="2.6 2.8" opacity="0.88"/>
-    <!-- 금박 별 & 작은 반짝이 문양 -->
     <path d="M 58 37 L 62.6 50.6 L 76.5 52 L 65.8 60.8 L 69 74.5 L 58 66.8 L 47 74.5 L 50.2 60.8 L 39.5 52 L 53.4 50.6 Z"
           fill="#E8C778" stroke="#A67D2C" stroke-width="1.1" stroke-linejoin="round"/>
     <circle cx="38" cy="40" r="1.7" fill="#E8C778" opacity="0.85"/>
@@ -1651,7 +1793,7 @@ body.is-capture .floating-action {
     <div class="page-curl-hint" aria-hidden="true"></div>
   </div>
 </div>
-<div class="cover-face cover-back" aria-hidden="true">
+<div class="leaf-face leaf-back" aria-hidden="true">
   <div class="card-surface cover-back-surface">
     <svg class="paper-texture" viewBox="0 0 720 1040" preserveAspectRatio="none"
      xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1669,13 +1811,10 @@ body.is-capture .floating-action {
 </svg>
     <svg class="classic-frame" viewBox="0 0 668 988" preserveAspectRatio="none"
      xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- 바깥 골드 노치 프레임 -->
   <path d="M 38 14 L 630 14 A 24 24 0 0 0 654 38 L 654 950 A 24 24 0 0 0 630 974 L 38 974 A 24 24 0 0 0 14 950 L 14 38 A 24 24 0 0 0 38 14 Z"
         fill="none" stroke="#C5A052" stroke-width="2.2"/>
-  <!-- 안쪽 샴페인 골드 노치 프레임 -->
   <path d="M 43 22 L 625 22 A 21 21 0 0 0 646 43 L 646 945 A 21 21 0 0 0 625 966 L 43 966 A 21 21 0 0 0 22 945 L 22 43 A 21 21 0 0 0 43 22 Z"
         fill="none" stroke="#DFC380" stroke-width="1.15"/>
-  <!-- 네 귀퉁이 작은 골드 다이아몬드 장식 -->
   <g fill="#C5A052">
     <path d="M 27 21 L 29.5 27 L 27 33 L 24.5 27 Z"/>
     <path d="M 641 21 L 643.5 27 L 641 33 L 638.5 27 Z"/>
@@ -1690,20 +1829,31 @@ body.is-capture .floating-action {
       </div>
     </div>
 
-    <button type="button" class="floating-action" id="toggleCoverBtn">
-      ↺ 표지 다시 보기
-    </button>
+    <div class="floating-nav" aria-label="페이지 이동">
+      <button type="button" class="nav-btn is-hidden" id="prevPageBtn">← 이전</button>
+      <button type="button" class="nav-btn is-primary is-hidden" id="nextPageBtn">주류 리스트 →</button>
+      <button type="button" class="nav-btn is-hidden" id="resetCoverBtn">↺ 표지 다시 보기</button>
+    </div>
   </div>
   <script>(function () {
   const BASE_W = 720;
   const BASE_H = 1040;
+  const MAX_PAGE = 1;
   const scaler = document.getElementById("stageScaler");
   const book = document.getElementById("bookScene");
-  const coverLeaf = document.getElementById("coverLeaf");
-  const castShadow = document.getElementById("flipCastShadow");
-  const toggleBtn = document.getElementById("toggleCoverBtn");
+  const leaves = Array.from(document.querySelectorAll(".book-leaf"))
+    .sort(function (a, b) {
+      return Number(a.dataset.leaf) - Number(b.dataset.leaf);
+    });
+  const shadows = Array.from(document.querySelectorAll(".flip-cast-shadow"))
+    .sort(function (a, b) {
+      return Number(a.dataset.shadow || 0) - Number(b.dataset.shadow || 0);
+    });
+  const prevBtn = document.getElementById("prevPageBtn");
+  const nextBtn = document.getElementById("nextPageBtn");
+  const coverBtn = document.getElementById("resetCoverBtn");
 
-  let isOpen = false;
+  let currentPage = 0;
   let pointerStartX = null;
   let isDragging = false;
   let dragDeltaX = 0;
@@ -1717,18 +1867,40 @@ body.is-capture .floating-action {
     scaler.style.transform = "scale(" + scale.toFixed(4) + ")";
   }
 
-  function setOpenState(open) {
-    isOpen = open;
-    coverLeaf.style.transform = "";
-    castShadow.style.opacity = "";
+  function updateNavButtons() {
+    if (!prevBtn || !nextBtn || !coverBtn) return;
+    if (MAX_PAGE === 1) {
+      prevBtn.classList.add("is-hidden");
+      nextBtn.classList.add("is-hidden");
+      coverBtn.classList.toggle("is-hidden", currentPage === 0);
+      return;
+    }
+    prevBtn.classList.toggle("is-hidden", currentPage === 0);
+    prevBtn.textContent = currentPage === 1 ? "← 표지" : "← 음식 메뉴";
+    nextBtn.classList.toggle("is-hidden", currentPage >= MAX_PAGE);
+    nextBtn.textContent = "주류 리스트 →";
+    coverBtn.classList.toggle("is-hidden", currentPage < MAX_PAGE);
+  }
+
+  function setPage(targetPage) {
+    currentPage = Math.max(0, Math.min(MAX_PAGE, targetPage));
     book.classList.remove("is-dragging");
-    book.classList.toggle("is-open", isOpen);
-    document.body.classList.toggle("is-opened", isOpen);
-    book.setAttribute("aria-expanded", String(isOpen));
+    leaves.forEach(function (leaf, idx) {
+      leaf.style.transform = "";
+      const isFlipped = idx < currentPage;
+      leaf.classList.toggle("is-flipped", isFlipped);
+      leaf.style.zIndex = String(isFlipped ? idx + 1 : (leaves.length - idx) + 10);
+    });
+    shadows.forEach(function (sh, idx) {
+      sh.style.opacity = idx < currentPage ? "0" : "0.42";
+    });
+    document.body.classList.toggle("is-opened", currentPage > 0);
+    book.setAttribute("aria-expanded", String(currentPage > 0));
+    updateNavButtons();
   }
 
   function handlePointerDown(e) {
-    if (e.target === toggleBtn) return;
+    if (e.target.closest(".floating-nav")) return;
     pointerStartX = e.clientX;
     dragDeltaX = 0;
     isDragging = false;
@@ -1739,33 +1911,58 @@ body.is-capture .floating-action {
     dragDeltaX = e.clientX - pointerStartX;
     if (Math.abs(dragDeltaX) < 12) return;
 
+    const width = Math.max(book.getBoundingClientRect().width, 240);
+    let activeIdx = -1;
+    let progress = 0;
+
+    if (dragDeltaX < 0 && currentPage < MAX_PAGE) {
+      activeIdx = currentPage;
+      progress = Math.max(0, Math.min(1, -dragDeltaX / (width * 0.72)));
+    } else if (dragDeltaX > 0 && currentPage > 0) {
+      activeIdx = currentPage - 1;
+      progress = 1 - Math.max(0, Math.min(1, dragDeltaX / (width * 0.72)));
+    } else {
+      return;
+    }
+
     isDragging = true;
     book.classList.add("is-dragging");
-    const width = Math.max(book.getBoundingClientRect().width, 240);
-    let progress = isOpen
-      ? 1 - Math.max(0, Math.min(1, dragDeltaX / (width * 0.72)))
-      : Math.max(0, Math.min(1, -dragDeltaX / (width * 0.72)));
-
-    const angle = -172 * progress;
-    coverLeaf.style.transform = "rotateY(" + angle.toFixed(1) + "deg)";
-    castShadow.style.opacity = (0.45 * (1 - progress)).toFixed(3);
+    const activeLeaf = leaves[activeIdx];
+    activeLeaf.style.zIndex = "25";
+    activeLeaf.style.transform = "rotateY(" + (-172 * progress).toFixed(1) + "deg)";
+    if (shadows[activeIdx]) {
+      shadows[activeIdx].style.opacity = (0.42 * (1 - progress)).toFixed(3);
+    }
   }
 
-  function handlePointerUp() {
+  function handlePointerUp(e) {
     if (pointerStartX === null) return;
     const moved = dragDeltaX;
     pointerStartX = null;
 
     if (!isDragging) {
-      setOpenState(!isOpen);
+      const rect = book.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / Math.max(rect.width, 1);
+      if (currentPage === 0) {
+        setPage(1);
+      } else if (MAX_PAGE === 1) {
+        setPage(0);
+      } else if (currentPage < MAX_PAGE && relX > 0.34) {
+        setPage(currentPage + 1);
+      } else if (currentPage > 0 && relX <= 0.34) {
+        setPage(currentPage - 1);
+      } else {
+        setPage(currentPage - 1);
+      }
       return;
     }
-    if (!isOpen && moved < -48) {
-      setOpenState(true);
-    } else if (isOpen && moved > 48) {
-      setOpenState(false);
+
+    if (moved < -48 && currentPage < MAX_PAGE) {
+      setPage(currentPage + 1);
+    } else if (moved > 48 && currentPage > 0) {
+      setPage(currentPage - 1);
     } else {
-      setOpenState(isOpen);
+      setPage(currentPage);
     }
     isDragging = false;
   }
@@ -1775,19 +1972,31 @@ body.is-capture .floating-action {
   window.addEventListener("pointerup", handlePointerUp);
   window.addEventListener("pointercancel", handlePointerUp);
 
-  toggleBtn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    setOpenState(false);
-  });
+  if (prevBtn) {
+    prevBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setPage(currentPage - 1);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setPage(currentPage + 1);
+    });
+  }
+  if (coverBtn) {
+    coverBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setPage(0);
+    });
+  }
 
   window.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") {
+    if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      setOpenState(!isOpen);
-    } else if (e.key === "ArrowRight") {
-      setOpenState(true);
+      setPage(currentPage < MAX_PAGE ? currentPage + 1 : 0);
     } else if (e.key === "ArrowLeft") {
-      setOpenState(false);
+      setPage(currentPage - 1);
     }
   });
 
@@ -1795,9 +2004,15 @@ body.is-capture .floating-action {
   if (params.get("capture") === "1") {
     document.body.classList.add("is-capture");
   }
-  if (params.get("view") === "open") {
-    coverLeaf.style.transition = "none";
-    setOpenState(true);
+  const viewMode = params.get("view");
+  if (viewMode === "open") {
+    leaves.forEach(function (l) { l.style.transition = "none"; });
+    setPage(1);
+  } else if (viewMode === "drinks" && MAX_PAGE >= 2) {
+    leaves.forEach(function (l) { l.style.transition = "none"; });
+    setPage(2);
+  } else {
+    setPage(0);
   }
 
   window.addEventListener("resize", fitStage);
